@@ -197,7 +197,8 @@
   "g": [
    "#1e7f4f",
    "#0f4c75"
-  ]
+  ],
+  "rm": "## Where to go next\n- Learn TypeScript and Next.js\n- Learn testing with Vitest and Playwright\n- Build 3 portfolio projects and deploy them\n\n## Free resources for further lookup\n- Roadmap: https://roadmap.sh/frontend\n- MDN: https://developer.mozilla.org\n- javascript.info: https://javascript.info\n- React docs: https://react.dev\n- web.dev Learn: https://web.dev/learn\n\n## Career paths\n- Frontend developer, UI developer, web developer"
  },
  "backend": {
   "n": "Backend",
@@ -327,7 +328,8 @@
   "g": [
    "#334e68",
    "#102a43"
-  ]
+  ],
+  "rm": "## Where to go next\n- Learn SQL with PostgreSQL\n- Learn caching, queues and API design\n- Add automated tests to every API\n\n## Free resources for further lookup\n- Roadmap: https://roadmap.sh/backend\n- Node.js: https://nodejs.org/en/learn\n- Express: https://expressjs.com\n- Mongoose: https://mongoosejs.com/docs\n- JWT: https://jwt.io\n\n## Career paths\n- Backend developer, API developer"
  },
  "fullstack": {
   "n": "Full stack",
@@ -457,7 +459,8 @@
   "g": [
    "#7b2cbf",
    "#240046"
-  ]
+  ],
+  "rm": "## Where to go next\n- Build one project per month, each with a new feature\n- Learn TypeScript and testing\n- Study system design basics\n\n## Free resources for further lookup\n- Roadmap: https://roadmap.sh/full-stack\n- Full Stack Open: https://fullstackopen.com\n- The Odin Project: https://www.theodinproject.com\n- GitHub Docs: https://docs.github.com\n\n## Career paths\n- Full stack developer, freelance web developer"
  },
  "mern": {
   "n": "MERN",
@@ -587,7 +590,8 @@
   "g": [
    "#2d6a4f",
    "#081c15"
-  ]
+  ],
+  "rm": "## Where to go next\n- Add TypeScript to a MERN project\n- Add automated tests and CI\n- Learn Next.js for server rendering\n\n## Free resources for further lookup\n- Full Stack Open: https://fullstackopen.com\n- MongoDB Docs: https://www.mongodb.com/docs\n- React docs: https://react.dev\n- Express: https://expressjs.com\n\n## Career paths\n- MERN developer, full stack developer"
  },
  "ai": {
   "n": "AI Essentials",
@@ -700,7 +704,8 @@
   "g": [
    "#0077b6",
    "#03045e"
-  ]
+  ],
+  "rm": "## Where to go next\n- Learn Python and data basics\n- Take a hands-on deep learning course\n- Read about AI safety and ethics\n\n## Free resources for further lookup\n- Elements of AI: https://www.elementsofai.com\n- Kaggle Learn: https://www.kaggle.com/learn\n- fast.ai: https://course.fast.ai\n- Roadmap: https://roadmap.sh/ai-data-scientist\n\n## Career paths\n- AI practitioner, data analyst, ML engineer path"
  },
  "python": {
   "n": "Python",
@@ -813,7 +818,8 @@
   "g": [
    "#3776ab",
    "#ffd43b"
-  ]
+  ],
+  "rm": "## Where to go next\n- Build 5 small automation scripts\n- Learn a web framework such as FastAPI or Flask\n- Learn testing with pytest\n\n## Free resources for further lookup\n- Python tutorial: https://docs.python.org/3/tutorial\n- Automate the Boring Stuff: https://automatetheboringstuff.com\n- Exercism Python: https://exercism.org/tracks/python\n- Roadmap: https://roadmap.sh/python\n\n## Career paths\n- Python developer, automation engineer, data analyst"
  },
  "data": {
   "n": "Data Science Basics",
@@ -926,7 +932,8 @@
   "g": [
    "#e07a5f",
    "#3d405b"
-  ]
+  ],
+  "rm": "## Where to go next\n- Learn SQL for analysts\n- Practise on 3 Kaggle datasets\n- Learn dashboards and storytelling with data\n\n## Free resources for further lookup\n- Kaggle Learn: https://www.kaggle.com/learn\n- pandas docs: https://pandas.pydata.org/docs\n- scikit-learn: https://scikit-learn.org/stable\n- Roadmap: https://roadmap.sh/ai-data-scientist\n\n## Career paths\n- Data analyst, data scientist, business intelligence analyst"
  },
  "llm": {
   "n": "LLM Foundations",
@@ -1039,7 +1046,8 @@
   "g": [
    "#6a4c93",
    "#1982c4"
-  ]
+  ],
+  "rm": "## Where to go next\n- Build a RAG app with your own notes\n- Learn evaluation and safety testing\n- Follow model and API documentation updates\n\n## Free resources for further lookup\n- Claude docs: https://docs.claude.com\n- Hugging Face Learn: https://huggingface.co/learn\n- DeepLearning.AI: https://www.deeplearning.ai\n\n## Career paths\n- AI application developer, prompt engineer, ML engineer path"
  },
  "prompt": {
   "n": "Prompt Engineering",
@@ -1174,7 +1182,8 @@
   "g": [
    "#c8312b",
    "#5a189a"
-  ]
+  ],
+  "rm": "## Where to go next\n- Build and share a prompt library\n- Learn to evaluate prompts with test sets\n- Learn LLM APIs and structured output\n\n## Free resources for further lookup\n- Claude prompt docs: https://docs.claude.com\n- Learn Prompting: https://learnprompting.org\n- Roadmap: https://roadmap.sh/prompt-engineering\n\n## Career paths\n- Prompt engineer, AI product specialist, content automation"
  },
  "git": {
   "n": "Git & GitHub",
@@ -1241,7 +1250,8 @@
    }
   ],
   "final": "Publish a well-documented open source style repo with at least 10 commits, 2 merged pull requests, a README with screenshots and 3 issues.",
-  "brief": "Client: a study group needs a shared repository for their notes.\n\n- Clear README and folder structure\n- Contribution guide\n- At least 2 merged pull requests\n- Issues used to plan work"
+  "brief": "Client: a study group needs a shared repository for their notes.\n\n- Clear README and folder structure\n- Contribution guide\n- At least 2 merged pull requests\n- Issues used to plan work",
+  "rm": "## Where to go next\n- Learn rebasing and resolving merge conflicts\n- Contribute to an open source project\n- Learn GitHub Actions\n\n## Free resources for further lookup\n- Pro Git book: https://git-scm.com/book\n- GitHub Docs: https://docs.github.com\n- Learn Git Branching: https://learngitbranching.js.org\n- Roadmap: https://roadmap.sh/git-github\n\n## Career paths\n- Any developer role: Git is required everywhere"
  },
  "sql": {
   "n": "SQL & Databases",
@@ -1308,7 +1318,8 @@
    }
   ],
   "final": "Design and publish a database for a real small business (tables, relationships, sample data and 10 useful queries) with a README and diagram.",
-  "brief": "Client: a small bookshop needs a database.\n\n- Tables for books, customers and orders\n- Keys and relationships\n- 10 queries for sales reports\n- Diagram and README"
+  "brief": "Client: a small bookshop needs a database.\n\n- Tables for books, customers and orders\n- Keys and relationships\n- 10 queries for sales reports\n- Diagram and README",
+  "rm": "## Where to go next\n- Learn PostgreSQL and indexes\n- Learn database design and normalisation\n- Practise reporting queries on real datasets\n\n## Free resources for further lookup\n- SQLBolt: https://sqlbolt.com\n- SQLZoo: https://sqlzoo.net\n- SQLite docs: https://www.sqlite.org/docs.html\n\n## Career paths\n- Backend developer, data analyst, database administrator"
  },
  "cyber": {
   "n": "Cybersecurity Basics",
@@ -1375,7 +1386,8 @@
    }
   ],
   "final": "Publish a security audit report for one of your projects with at least 5 findings, fixes and before and after proof.",
-  "brief": "Client: a school wants its small website checked for security problems.\n\n- Review login, forms and secrets\n- At least 5 findings ranked by risk\n- Fixes or clear recommendations\n- A plain-language summary"
+  "brief": "Client: a school wants its small website checked for security problems.\n\n- Review login, forms and secrets\n- At least 5 findings ranked by risk\n- Fixes or clear recommendations\n- A plain-language summary",
+  "rm": "## Where to go next\n- Practise safely on legal training labs\n- Learn networking and Linux basics\n- Study the OWASP Top 10 in depth\n\n## Free resources for further lookup\n- OWASP Top Ten: https://owasp.org/www-project-top-ten\n- PortSwigger Web Security Academy: https://portswigger.net/web-security\n- TryHackMe: https://tryhackme.com\n- Roadmap: https://roadmap.sh/cyber-security\n\n## Career paths\n- Security analyst, secure web developer, penetration tester path"
  },
  "ts": {
   "n": "TypeScript",
@@ -1442,7 +1454,8 @@
    }
   ],
   "final": "Build and deploy a typed React app (or typed Express API) with interfaces, generics where useful and no `any` types.",
-  "brief": "Client: a team wants a safer version of their JavaScript tool.\n\n- Convert to TypeScript\n- No any types\n- Typed API responses\n- README explaining the types"
+  "brief": "Client: a team wants a safer version of their JavaScript tool.\n\n- Convert to TypeScript\n- No any types\n- Typed API responses\n- README explaining the types",
+  "rm": "## Where to go next\n- Learn advanced types and utility types\n- Add strict mode to every new project\n- Build a typed API and typed client together\n\n## Free resources for further lookup\n- TypeScript docs: https://www.typescriptlang.org/docs\n- Roadmap: https://roadmap.sh/typescript\n\n## Career paths\n- Frontend developer, full stack developer"
  },
  "ux": {
   "n": "UI/UX Design",
@@ -1509,7 +1522,8 @@
    }
   ],
   "final": "Publish a UX case study: research with 5 users, wireframes, a Figma prototype, test results and a redesign with before and after images.",
-  "brief": "Client: a local clinic wants an easier appointment screen.\n\n- Interview 5 users\n- Wireframes and a clickable prototype\n- Test and improve\n- Case study with screenshots"
+  "brief": "Client: a local clinic wants an easier appointment screen.\n\n- Interview 5 users\n- Wireframes and a clickable prototype\n- Test and improve\n- Case study with screenshots",
+  "rm": "## Where to go next\n- Do 3 case studies for a portfolio\n- Learn accessibility in depth\n- Learn basic HTML and CSS to hand over designs\n\n## Free resources for further lookup\n- Laws of UX: https://lawsofux.com\n- web.dev Accessibility: https://web.dev/learn/accessibility\n- Nielsen Norman Group: https://www.nngroup.com/articles\n- Roadmap: https://roadmap.sh/ux-design\n\n## Career paths\n- UI designer, UX designer, product designer"
  },
  "devops": {
   "n": "Docker & Cloud Basics",
@@ -1576,6 +1590,225 @@
    }
   ],
   "final": "Publish a project that has a Dockerfile, a passing CI pipeline, a live cloud deployment and a README explaining how to run it.",
-  "brief": "Client: a startup needs its API easy to deploy.\n\n- Dockerfile and .dockerignore\n- CI that runs tests\n- Live deployment\n- Setup instructions in the README"
+  "brief": "Client: a startup needs its API easy to deploy.\n\n- Dockerfile and .dockerignore\n- CI that runs tests\n- Live deployment\n- Setup instructions in the README",
+  "rm": "## Where to go next\n- Learn Linux and the command line\n- Learn Kubernetes basics\n- Learn monitoring and logging\n\n## Free resources for further lookup\n- Docker docs: https://docs.docker.com\n- GitHub Actions docs: https://docs.github.com/actions\n- Vercel docs: https://vercel.com/docs\n- Roadmap: https://roadmap.sh/devops\n\n## Career paths\n- DevOps engineer, cloud engineer, platform engineer"
+ },
+ "vibe": {
+  "n": "Vibe Coding",
+  "icon": "✨",
+  "g": [
+   "#8338ec",
+   "#3a0ca3"
+  ],
+  "lvl": "Beginner",
+  "status": "New",
+  "steps": [
+   {
+    "t": "What is vibe coding?",
+    "w": "Vibe coding means describing what you want in plain language and letting an AI assistant write the code, then steering it by testing the result and giving feedback. It lets beginners build working things fast, but **you are still the builder**: you decide what to make, check that it works and take responsibility for it.\n\n## The vibe coding loop\n\n- **Plan:** write what the app should do in 3 to 5 sentences\n- **Prompt:** ask the AI for one small piece\n- **Run:** try it in the browser or terminal\n- **Test and fix:** report exactly what went wrong\n- **Save:** commit to Git when it works\n\n## What AI does well and badly\n\nGood at boilerplate, layouts, explanations and first drafts. Weaker at knowing your exact situation, avoiding hidden bugs and keeping large projects consistent.\n\n## Common mistakes\n\n- Accepting code you do not understand\n- Asking for a whole app in one prompt",
+    "c": "",
+    "m": [
+     "Write a 5-sentence plan for a small app you want",
+     "List 3 things you would still have to check even if the AI writes the code",
+     "Set up a folder with Git ready for your project"
+    ],
+    "q": [
+     {
+      "q": "In vibe coding, who is responsible for the final app?",
+      "a": [
+       "You, the person building it",
+       "Only the AI",
+       "Nobody"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Prompting your AI to build",
+    "w": "Good prompts get better code. Give the stack, the goal, the limits and the way you want the answer.\n\n```text\nBuild a single-file HTML page for a study timer.\nRequirements: 25-minute countdown, start and reset buttons, works on phones.\nUse plain HTML, CSS and JavaScript only. No libraries.\nExplain each part in short comments.\n```\n\n## Techniques\n\n- Ask for **one feature at a time**\n- Paste the **exact error message** when something breaks\n- Say what you see: \"the button does nothing when I click it\"\n- Ask the AI to **explain** the code it wrote, and to suggest tests\n\n## Common mistakes\n\n- Vague prompts such as \"make it nice\"\n- Changing five things in one request",
+    "c": "",
+    "m": [
+     "Write a clear prompt for a quiz page and run the result",
+     "Ask for one change at a time and keep a list of changes",
+     "Paste an error into the AI and fix it"
+    ],
+    "q": [
+     {
+      "q": "What should you include when something breaks?",
+      "a": [
+       "Only the word broken",
+       "The exact error message and what you did",
+       "A new app idea"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Review, test and debug AI code",
+    "w": "AI code can contain bugs and security problems. Always check before you trust it.\n\n## Review checklist\n\n- Read the code and ask the AI to explain anything unclear\n- Run it with normal, empty and strange inputs\n- Search for **API keys or passwords** written in the code\n- Avoid `innerHTML` with user text and avoid building SQL from strings\n- Commit after every working step so you can go back\n\n```bash\ngit add .\ngit commit -m \"Timer works: start and reset\"\n```\n\n## Common mistakes\n\n- Skipping testing because \"it looks right\"\n- Pasting secrets into prompts or code",
+    "c": "",
+    "m": [
+     "Test your app with empty and strange inputs",
+     "Find and remove one risk using the checklist",
+     "Make 3 Git commits at working points"
+    ],
+    "q": [
+     {
+      "q": "Why commit after each working step?",
+      "a": [
+       "To make the app faster",
+       "To hide errors",
+       "So you can return to a working version"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "Ship it safely",
+    "w": "Before you publish, make sure the project is safe and you can explain it.\n\n- Keep secrets in environment variables, never in code\n- Review packages the AI added to your project and remove unused ones\n- Deploy to Vercel or Netlify and test the live link on your phone\n- Write a README that explains what the app does and what AI helped with\n- If you cannot explain a part, ask the AI to teach it to you first\n\n## Keep growing\n\nVibe coding is a great start. The more you learn the basics, the better you can guide AI and the fewer surprises you will get. Continue with the Frontend and Git tracks.\n\n## Common mistakes\n\n- Publishing code you do not understand\n- Forgetting to say that AI helped",
+    "c": "",
+    "m": [
+     "Move any key into an environment variable",
+     "Deploy the app and test the live link",
+     "Write a README with an honest note about AI help"
+    ],
+    "q": [
+     {
+      "q": "Where should secret keys be kept?",
+      "a": [
+       "In environment variables",
+       "In the HTML file",
+       "In the README"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Idea generator",
+    "w": "## What you will build\n\nA button that suggests a random project idea. Click **Try it Yourself**, then change it only by describing changes to an AI assistant or editing small pieces yourself.\n\n```html\n<h2 id=\"idea\">Click the button</h2>\n<button onclick=\"pick()\">Give me an idea</button>\n<script>\nconst ideas=[\"A study timer\",\"A budget tracker\",\"A quiz app\",\"A habit tracker\",\"A recipe book\"];\nfunction pick(){idea.textContent=ideas[Math.floor(Math.random()*ideas.length)]}\n</script>\n```\n\n## Build it step by step\n\n- Run the code and make sure it works\n- Ask an AI to add a nicer design, then review its answer\n- Ask it to add a \"Copy idea\" button and test it\n- Deploy it and share the link",
+    "c": "",
+    "m": [
+     "Run the generator and add 5 ideas of your own",
+     "Ask AI to restyle it and check the code it gives you",
+     "Add one new feature and test it",
+     "Deploy it and write a README that mentions AI help"
+    ]
+   }
+  ],
+  "final": "Build, test and deploy a small app using an AI assistant, with a README that explains what you asked for, what you checked and what you learned.",
+  "brief": "Client: a school club wants a simple event countdown page.\n\n- Built with AI help and reviewed by you\n- Works on phones\n- No secrets in the code\n- README with prompts used and tests done"
+ },
+ "aimastery": {
+  "n": "AI Mastery",
+  "icon": "🧠",
+  "g": [
+   "#00b4d8",
+   "#03045e"
+  ],
+  "lvl": "Intermediate",
+  "status": "New",
+  "steps": [
+   {
+    "t": "AI toolbox and workflows",
+    "w": "Different AI tools fit different jobs. Choose by task, not by hype.\n\n- **Chat assistants:** explaining, drafting, brainstorming\n- **Coding assistants:** writing, reviewing and explaining code\n- **Research tools:** finding sources, which you must verify\n- **Automation:** connecting AI to your files or apps\n\n## A strong workflow\n\n- **Draft:** let AI produce a first version\n- **Critique:** ask it to find weaknesses\n- **Revise:** improve it yourself\n- **Verify:** check facts and test results\n\n## Common mistakes\n\n- Using one tool for everything\n- Stopping at the first draft",
+    "c": "",
+    "m": [
+     "List 5 tasks you do and pick the best AI tool for each",
+     "Run the draft, critique and revise workflow on one real task",
+     "Write down what you had to fix yourself"
+    ],
+    "q": [
+     {
+      "q": "What should come after an AI draft?",
+      "a": [
+       "Publishing at once",
+       "Critique, revision and verification",
+       "Deleting it"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Agents and tool use",
+    "w": "An AI agent is a model that can use **tools** (search, calculators, files) in a loop: think, choose a tool, read the result, continue until done. Click **Try it Yourself** to see a toy version where a fake \"model\" chooses a tool.\n\n```python\nimport operator\nOPS = {\"+\": operator.add, \"-\": operator.sub, \"*\": operator.mul, \"/\": operator.truediv}\ndef calculator(a, op, b):\n    return OPS[op](float(a), float(b))\ndef fake_model(task):\n    t = task.replace(\"?\", \"\").split()\n    for i, w in enumerate(t):\n        if w in OPS and 0 < i < len(t) - 1:\n            return (\"calculator\", (t[i-1], w, t[i+1]))\n    return (\"answer\", \"No tool needed.\")\nfor task in [\"What is 12 * 7?\", \"Say hello\"]:\n    action, args = fake_model(task)\n    print(task, \"->\", calculator(*args) if action == \"calculator\" else args)\n```\n\n## Safety for agents\n\n- Give the least permissions needed\n- Ask a human to approve risky actions\n- Treat text from the web or files as data, not commands\n\n## Common mistakes\n\n- Letting an agent delete or send things without approval\n- Trusting tool results without checking",
+    "c": "",
+    "m": [
+     "Run the toy agent and add a subtract task",
+     "Add a second tool such as a word counter",
+     "Write 3 actions an agent should never do without approval"
+    ],
+    "q": [
+     {
+      "q": "How should risky agent actions be handled?",
+      "a": [
+       "Automatically",
+       "Hidden from the user",
+       "With human approval"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "Evaluating and improving AI output",
+    "w": "You cannot improve what you do not measure.\n\n- Make a **test set** of 20 real tasks with known good answers\n- Score outputs with a simple **rubric**: correct, complete, clear, safe\n- Compare prompts or models on the same test set\n- Watch cost and speed as well as quality\n- Record failures and use them to improve your prompts\n\n## Common failure types\n\n- Invented facts (hallucination)\n- Ignored instructions\n- Unsafe or biased answers\n\n## Common mistakes\n\n- Judging a tool from one lucky answer\n- Changing many things at once",
+    "c": "",
+    "m": [
+     "Create a 10-question test set for a task you care about",
+     "Score two prompt versions with a 4-point rubric",
+     "Write the 3 most common failures you found"
+    ],
+    "q": [
+     {
+      "q": "Why use the same test set for each version?",
+      "a": [
+       "To compare versions fairly",
+       "To save time only",
+       "To avoid scoring"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Responsible and productive AI use",
+    "w": "Be fast and responsible.\n\n- Do not share private data or secrets with AI tools\n- Check bias, copyright and school or workplace rules\n- Say when AI helped you\n- Watch for **prompt injection**: hidden instructions in web pages or documents\n- Keep your own skills sharp by understanding what AI produces\n\n## Build a portfolio\n\nShow 3 projects with a short note on how AI helped, what you checked and what you improved yourself. That is proof of real mastery.\n\n## Common mistakes\n\n- Treating AI output as finished work\n- Hiding AI use",
+    "c": "",
+    "m": [
+     "Write your personal AI use rules in 8 lines",
+     "Test a prompt injection on your own assistant and fix it",
+     "Plan 3 portfolio projects that use AI"
+    ],
+    "q": [
+     {
+      "q": "What is prompt injection?",
+      "a": [
+       "A faster model",
+       "Hidden text that tries to override instructions",
+       "A type of chart"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: AI answer checker",
+    "w": "## What you will build\n\nA checklist tool that scores how safe an AI answer is to use. Click **Try it Yourself** and tick the boxes.\n\n```html\n<h3>AI answer checker</h3>\n<label><input type=\"checkbox\"> Facts checked in a reliable source</label><br>\n<label><input type=\"checkbox\"> Numbers and quotes verified</label><br>\n<label><input type=\"checkbox\"> Code or steps tested</label><br>\n<label><input type=\"checkbox\"> No private data shared</label><br>\n<label><input type=\"checkbox\"> I understand the answer</label>\n<p id=\"r\">0/5 checks done</p>\n<script>\nconst b=[...document.querySelectorAll(\"input\")];\nb.forEach(x=>x.onchange=()=>{const n=b.filter(y=>y.checked).length;\n r.textContent=n+\"/5 checks done - \"+(n==5?\"Safe to use\":n>=3?\"Almost there\":\"Do not trust it yet\")});\n</script>\n```",
+    "c": "",
+    "m": [
+     "Run the checker on a real AI answer",
+     "Add two checks of your own",
+     "Style it and deploy it",
+     "Use it for one week and note what it caught"
+    ]
+   }
+  ],
+  "final": "Publish an AI portfolio page with 3 projects, each showing the task, the AI workflow used, your test results and what you improved yourself.",
+  "brief": "Client: a small team wants a safe AI workflow for their daily tasks.\n\n- Pick 3 tasks and design workflows\n- Test each with a 10-question set\n- Document risks and approvals\n- One-page guide for the team"
  }
 }
