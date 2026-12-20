@@ -76,6 +76,17 @@
      "Write a README with a description, screenshot and setup steps",
      "Push to GitHub and deploy on Vercel, then copy the live URL for your final project"
     ]
+   },
+   {
+    "t": "Mini-project: Interactive quiz app",
+    "w": "## What you will build\n\nA multiple-choice quiz with instant right and wrong feedback, a score and a Play again button, all in one HTML file.\n\n## Build it step by step\n\n- Click **Try it Yourself** and play the quiz once\n- Add 3 more questions of your own to the `qs` list\n- Change the colours in the style block to your own brand\n- Copy the code into a new `quiz.html` file and open it in your browser\n\n## The code\n\n```html\n<div id=\"app\"></div>\n<style>body{font-family:system-ui;max-width:480px;margin:2rem auto;padding:0 1rem}\nbutton{display:block;width:100%;margin:6px 0;padding:10px;border:2px solid #16233b;background:#fff;cursor:pointer;font-size:16px}\nbutton.ok{background:#bff0d0}button.no{background:#f5c2be}</style>\n<script>\nconst qs=[\n {q:\"Which tag holds the main content?\",a:[\"<main>\",\"<div>\",\"<head>\"],c:0},\n {q:\"Which CSS layout is two-dimensional?\",a:[\"Flexbox\",\"Grid\",\"Float\"],c:1},\n {q:\"Which keyword declares a constant?\",a:[\"var\",\"let\",\"const\"],c:2}];\nlet i=0,score=0;const app=document.getElementById(\"app\");\nfunction show(){\n if(i>=qs.length){app.innerHTML=`<h2>Score: ${score}/${qs.length}</h2><button onclick=\"i=0;score=0;show()\">Play again</button>`;return}\n const x=qs[i];app.innerHTML=`<h2>${x.q}</h2>`;\n x.a.forEach((t,n)=>{const b=document.createElement(\"button\");b.textContent=t;\n  b.onclick=()=>{b.className=n===x.c?\"ok\":\"no\";if(n===x.c)score++;\n   app.querySelectorAll(\"button\").forEach(k=>k.disabled=true);setTimeout(()=>{i++;show()},800)};\n  app.append(b)})}\nshow();\n</script>\n```\n\n## Make it your own\n\n- Add a countdown timer for each question\n- Shuffle the questions every game\n- Save the best score (try localStorage on your own site)",
+    "c": "",
+    "m": [
+     "Run the quiz and finish it with a full score",
+     "Add 5 new questions about HTML, CSS and JavaScript",
+     "Restyle it with your own colours and fonts",
+     "Deploy it to Vercel as its own project and share the link"
+    ]
    }
   ],
   "final": "Build and deploy a polished multi-page React portfolio or dashboard that uses a public API, loading and error states, responsive layout, accessible forms and a README with screenshots."
@@ -131,6 +142,17 @@
      "Add validation to every POST",
      "Write a README with endpoint list",
      "Deploy and test the live URL"
+    ]
+   },
+   {
+    "t": "Mini-project: Notes API",
+    "w": "## What you will build\n\nA working REST API that lists, creates and deletes notes, tested from the command line.\n\n## Build it step by step\n\n- Run `mkdir notes-api && cd notes-api && npm init -y && npm i express`\n- Open package.json and add `\"type\": \"module\"`\n- Save the code below as `server.js` and run `node server.js`\n- Test it in a second terminal with the curl commands below\n\n## The code\n\n```js\nimport express from \"express\";\nconst app = express();\napp.use(express.json());\nlet notes = [{ id: 1, text: \"Learn Express\" }];\n\napp.get(\"/api/notes\", (req, res) => res.json(notes));\n\napp.post(\"/api/notes\", (req, res) => {\n  const text = (req.body.text || \"\").trim();\n  if (!text) return res.status(400).json({ error: \"text is required\" });\n  const note = { id: Date.now(), text };\n  notes.push(note);\n  res.status(201).json(note);\n});\n\napp.delete(\"/api/notes/:id\", (req, res) => {\n  notes = notes.filter(n => n.id !== Number(req.params.id));\n  res.status(204).end();\n});\n\napp.listen(5000, () => console.log(\"API on http://localhost:5000\"));\n\n// Test:\n// curl http://localhost:5000/api/notes\n// curl -X POST -H \"Content-Type: application/json\" -d '{\"text\":\"My note\"}' http://localhost:5000/api/notes\n```\n\n## Make it your own\n\n- Add a PUT route to edit a note\n- Return 404 when a note id does not exist\n- Replace the array with MongoDB using Mongoose",
+    "c": "",
+    "m": [
+     "Start the server and list the notes with curl",
+     "Create 2 notes and delete one",
+     "Confirm an empty note returns status 400",
+     "Push the project to GitHub with a README listing every endpoint"
     ]
    }
   ],
@@ -188,6 +210,17 @@
      "Test on your phone",
      "Add screenshots to README"
     ]
+   },
+   {
+    "t": "Mini-project: Guestbook app",
+    "w": "## What you will build\n\nA small full stack app: an Express API plus a web page where visitors leave messages.\n\n## Build it step by step\n\n- Create a folder `guestbook` with `npm init -y` and `npm i express`, and set `\"type\": \"module\"` in package.json\n- Save the server below as `server.js`\n- Create `public/index.html` with the client code below\n- Run `node server.js` and open http://localhost:4000\n\n## The code\n\n```js\n// server.js\nimport express from \"express\";\nconst app = express();\napp.use(express.json());\napp.use(express.static(\"public\"));\nconst messages = [];\napp.get(\"/api/messages\", (req, res) => res.json(messages));\napp.post(\"/api/messages\", (req, res) => {\n  const { name, text } = req.body;\n  if (!name || !text) return res.status(400).json({ error: \"name and text required\" });\n  messages.unshift({ name, text, time: new Date().toISOString() });\n  res.status(201).json(messages[0]);\n});\napp.listen(4000, () => console.log(\"http://localhost:4000\"));\n\n// public/index.html (inside body)\n// <form id=\"f\"><input id=\"n\" placeholder=\"Name\"><input id=\"t\" placeholder=\"Message\"><button>Post</button></form>\n// <ul id=\"list\"></ul>\n// <script>\n// async function load(){ const r = await fetch(\"/api/messages\"); const m = await r.json();\n//   list.innerHTML = \"\"; m.forEach(x => { const li = document.createElement(\"li\"); li.textContent = x.name + \": \" + x.text; list.append(li); }); }\n// f.onsubmit = async e => { e.preventDefault();\n//   await fetch(\"/api/messages\", { method: \"POST\", headers: {\"Content-Type\": \"application/json\"}, body: JSON.stringify({ name: n.value, text: t.value }) });\n//   t.value = \"\"; load(); };\n// load();\n// </script>\n```\n\n## Make it your own\n\n- Store messages in a JSON file or MongoDB so they survive restarts\n- Show a friendly error when the server rejects a message\n- Deploy the app to Render and share the link",
+    "c": "",
+    "m": [
+     "Post 3 messages and refresh the page to see them",
+     "Try posting an empty message and confirm the error",
+     "Style the page with your own CSS",
+     "Deploy it and test it on your phone"
+    ]
    }
   ],
   "final": "A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots."
@@ -244,6 +277,17 @@
      "Only owners can edit posts",
      "Deploy all three pieces"
     ]
+   },
+   {
+    "t": "Mini-project: MERN notes app",
+    "w": "## What you will build\n\nA complete MERN app that saves notes in MongoDB, with an Express API and a React interface.\n\n## Build it step by step\n\n- Create the server and client folders as in Step 1 and connect to MongoDB Atlas with `MONGO_URI` in `.env`\n- Add the model and routes below to the server\n- Add the React component to the client and set the API address\n- Run both with `npm run dev` and add your first note\n\n## The code\n\n```jsx\n// server: models/Note.js and routes\nimport mongoose from \"mongoose\";\nconst Note = mongoose.model(\"Note\", new mongoose.Schema({ text: { type: String, required: true } }, { timestamps: true }));\napp.get(\"/api/notes\", async (req, res) => res.json(await Note.find().sort({ createdAt: -1 })));\napp.post(\"/api/notes\", async (req, res) => res.status(201).json(await Note.create({ text: req.body.text })));\napp.delete(\"/api/notes/:id\", async (req, res) => { await Note.findByIdAndDelete(req.params.id); res.status(204).end(); });\n\n// client: src/App.jsx\nimport { useEffect, useState } from \"react\";\nconst API = import.meta.env.VITE_API || \"http://localhost:5000\";\nexport default function App() {\n  const [notes, setNotes] = useState([]);\n  const [text, setText] = useState(\"\");\n  const load = () => fetch(API + \"/api/notes\").then(r => r.json()).then(setNotes);\n  useEffect(() => { load(); }, []);\n  const add = async e => {\n    e.preventDefault();\n    await fetch(API + \"/api/notes\", { method: \"POST\", headers: { \"Content-Type\": \"application/json\" }, body: JSON.stringify({ text }) });\n    setText(\"\"); load();\n  };\n  const del = async id => { await fetch(API + \"/api/notes/\" + id, { method: \"DELETE\" }); load(); };\n  return (\n    <main>\n      <form onSubmit={add}><input value={text} onChange={e => setText(e.target.value)} /><button>Add</button></form>\n      <ul>{notes.map(n => <li key={n._id}>{n.text} <button onClick={() => del(n._id)}>x</button></li>)}</ul>\n    </main>\n  );\n}\n```\n\n## Make it your own\n\n- Add login so every user sees only their own notes\n- Add an edit button and a search box\n- Deploy the API on Render and the client on Vercel",
+    "c": "",
+    "m": [
+     "Add 3 notes and confirm they stay after refreshing",
+     "Delete a note and check it is gone in MongoDB Atlas",
+     "Add `cors()` on the server if the browser blocks requests",
+     "Deploy both parts and test the live link"
+    ]
    }
   ],
   "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README."
@@ -293,6 +337,17 @@
      "Write a one-page personal AI use policy for your studies",
      "Find and fix one error in an AI-written explanation",
      "Final: write a 300-word summary of what you learned"
+    ]
+   },
+   {
+    "t": "Mini-project: Tiny spam detector",
+    "w": "## What you will build\n\nA tiny learning-by-counting model that scores messages as spam or normal, so you can see how training data shapes behaviour.\n\n## Build it step by step\n\n- Click **Try it Yourself** and type \"win free money\" and then \"see you after class\"\n- Add 3 more spam and 3 more normal sentences to the training lists\n- Watch how the score changes as the model sees more examples\n- Write down one message it gets wrong and why\n\n## The code\n\n```html\n<h3>Tiny spam detector</h3>\n<textarea id=\"t\" rows=\"3\" style=\"width:100%\" placeholder=\"Type a message\"></textarea>\n<p id=\"r\"></p>\n<script>\nconst spam=[\"win free money now\",\"free prize click now\",\"claim your free gift now\"];\nconst ham=[\"are we meeting after class\",\"please send the homework\",\"happy birthday see you tonight\"];\nconst count=list=>{const c={};list.join(\" \").split(\" \").forEach(w=>c[w]=(c[w]||0)+1);return c};\nconst S=count(spam),H=count(ham);\nt.oninput=()=>{\n let score=0;\n t.value.toLowerCase().split(/\\W+/).filter(Boolean).forEach(w=>score+=(S[w]||0)-(H[w]||0));\n r.textContent=score>0?\"Looks like SPAM (score \"+score+\")\":score<0?\"Looks normal (score \"+score+\")\":\"Not sure\";\n};\n</script>\n```\n\n## Make it your own\n\n- Add more training data and see accuracy improve\n- Try tricky messages to find its weaknesses (bias and errors)\n- Next step: rebuild it with scikit-learn in Colab",
+    "c": "",
+    "m": [
+     "Test it with 10 messages and record how many it gets right",
+     "Add 5 examples to each list and test again",
+     "Explain in 3 sentences why more data helps",
+     "Write down two ways this tiny model could be unfair or wrong"
     ]
    }
   ],
@@ -344,6 +399,17 @@
      "Fetch data from a public API and print a clean summary",
      "Push the project to GitHub with a README"
     ]
+   },
+   {
+    "t": "Mini-project: Number guessing game",
+    "w": "## What you will build\n\nA command-line game with input checking, hints, a best-score tracker and replay.\n\n## Build it step by step\n\n- Create a file `guess.py`\n- Paste the code below and run it with `python guess.py`\n- Play three rounds and watch the best score update\n- Then do one of the extensions\n\n## The code\n\n```python\nimport random\n\ndef play():\n    secret = random.randint(1, 50)\n    tries = 0\n    while True:\n        try:\n            guess = int(input(\"Guess 1-50: \"))\n        except ValueError:\n            print(\"Digits only, please.\")\n            continue\n        tries += 1\n        if guess < secret:\n            print(\"Higher\")\n        elif guess > secret:\n            print(\"Lower\")\n        else:\n            print(f\"Correct in {tries} tries!\")\n            return tries\n\nbest = None\nwhile True:\n    t = play()\n    best = t if best is None else min(best, t)\n    print(\"Best score:\", best)\n    if input(\"Play again? (y/n) \").lower() != \"y\":\n        break\n```\n\n## Make it your own\n\n- Let the player choose the range (easy, medium, hard)\n- Save the best score to a JSON file\n- Limit the player to 7 tries\n- Run it online in Google Colab or Replit if you have not installed Python",
+    "c": "",
+    "m": [
+     "Play 3 rounds and note your best score",
+     "Add a difficulty menu",
+     "Save the best score so it survives restarts",
+     "Push it to GitHub with a README"
+    ]
    }
   ],
   "final": "Build and publish a Python command-line or script project (for example a study planner or API data reporter) on GitHub with a README, usage examples and at least 5 functions or classes."
@@ -394,6 +460,17 @@
      "Train a linear regression and report the test error",
      "Write a report in Colab with charts, findings and limitations"
     ]
+   },
+   {
+    "t": "Mini-project: Sales insight report",
+    "w": "## What you will build\n\nA short analysis notebook that calculates growth, checks a correlation and draws a chart, then explains what it means.\n\n## Build it step by step\n\n- Open a new Google Colab notebook\n- Paste the code below into a cell and run it\n- Add a text cell below it with 3 insights in your own words\n- Replace the data with a real CSV from Kaggle and repeat\n\n## The code\n\n```python\nimport pandas as pd\nimport matplotlib.pyplot as plt\n\ndf = pd.DataFrame({\n    \"month\": [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\"],\n    \"sales\": [120, 135, 128, 160, 175, 190],\n    \"ads\":   [10, 12, 11, 15, 18, 20],\n})\ndf[\"growth_%\"] = df[\"sales\"].pct_change().mul(100).round(1)\nprint(df)\nprint(\"Correlation sales vs ads:\", round(df[\"sales\"].corr(df[\"ads\"]), 2))\n\ndf.plot(x=\"month\", y=\"sales\", marker=\"o\", title=\"Monthly sales\")\nplt.ylabel(\"Sales\")\nplt.show()\n```\n\n## Make it your own\n\n- Add a bar chart of ads spending\n- Find the best and worst month with `idxmax()` and `idxmin()`\n- Add a short written conclusion with one limitation",
+    "c": "",
+    "m": [
+     "Run the notebook and screenshot the chart",
+     "Write 3 insights as plain sentences",
+     "Repeat the analysis on a Kaggle CSV",
+     "Share the notebook link and add it to GitHub"
+    ]
    }
   ],
   "final": "Publish a Colab or Jupyter notebook that analyses a real dataset end to end (question, cleaning, 3 charts, a simple model, and a written conclusion), with a GitHub repo and README."
@@ -443,6 +520,17 @@
      "Write 10 questions and note which chunk answers each one",
      "Draft a prompt that answers only from supplied text and cites it",
      "Write a test list of 20 questions to check your assistant"
+    ]
+   },
+   {
+    "t": "Mini-project: Mini notes search (RAG idea)",
+    "w": "## What you will build\n\nA tiny retrieval tool that finds the best matching note for a question, the core idea behind RAG.\n\n## Build it step by step\n\n- Click **Try it Yourself** and ask \"what is a context window\"\n- Add 3 more notes to the `chunks` list about topics you studied\n- Ask a question the notes cannot answer and see the \"I do not know\" reply\n- Think about how an LLM could use the best chunk as context\n\n## The code\n\n```html\n<input id=\"q\" placeholder=\"Ask about the notes\" style=\"width:100%;padding:8px\">\n<p id=\"a\"></p>\n<script>\nconst chunks=[\n \"Tokens are pieces of text that a model reads.\",\n \"The context window is how much text a model can consider at once.\",\n \"RAG finds relevant notes first and then gives them to the model.\",\n \"Prompt injection is when text tries to override your instructions.\"];\nconst words=s=>s.toLowerCase().split(/\\W+/).filter(w=>w.length>2);\nq.oninput=()=>{\n const qw=words(q.value);\n const scored=chunks.map(c=>({c,s:words(c).filter(w=>qw.includes(w)).length})).sort((a,b)=>b.s-a.s);\n a.textContent=scored[0].s?\"Best chunk: \"+scored[0].c:\"No relevant chunk found. The assistant should say it does not know.\";\n};\n</script>\n```\n\n## Make it your own\n\n- Real systems use embeddings instead of word matching\n- Next step: send the best chunk plus the question to an LLM API on your server\n- Add a sources list so answers can be checked",
+    "c": "",
+    "m": [
+     "Add 6 notes from your own study material",
+     "Test 10 questions and mark which ones find the right chunk",
+     "Write down 2 questions where word matching fails",
+     "Sketch the full flow: question, retrieve, prompt, answer"
     ]
    }
   ],
@@ -504,6 +592,17 @@
      "Score three versions of the prompt and record the results in a table",
      "Try a prompt-injection sentence inside a pasted document and make your prompt resist it",
      "Write a one-page prompt engineering guide from what you learned"
+    ]
+   },
+   {
+    "t": "Mini-project: Prompt builder tool",
+    "w": "## What you will build\n\nA small web tool that turns a few fields into a complete, well-structured prompt.\n\n## Build it step by step\n\n- Click **Try it Yourself** and change the four fields\n- Click **Build prompt** and read the generated prompt\n- Copy it into an AI chat and compare the answer with a vague version\n- Add a new field such as Constraints and include it in the output\n\n## The code\n\n```html\n<style>body{font-family:system-ui;max-width:560px;margin:1rem auto;padding:0 1rem}input,textarea{width:100%;margin:4px 0 10px;padding:6px}</style>\n<label>Role</label><input id=\"role\" value=\"Grade 9 biology teacher\">\n<label>Task</label><input id=\"task\" value=\"Explain photosynthesis\">\n<label>Audience</label><input id=\"aud\" value=\"students new to the topic\">\n<label>Format</label><input id=\"fmt\" value=\"150 words and 2 quiz questions\">\n<button onclick=\"build()\">Build prompt</button>\n<textarea id=\"out\" rows=\"7\"></textarea>\n<script>\nfunction build(){\n out.value=`You are a ${role.value}.\\nTask: ${task.value}.\\nAudience: ${aud.value}.\\nFormat: ${fmt.value}.\\nIf information is missing, ask me one question first.`;\n}\nbuild();\n</script>\n```\n\n## Make it your own\n\n- Add a Copy button using `navigator.clipboard.writeText`\n- Add a dropdown of templates for study, coding and writing\n- Publish it as your own Prompt Library page",
+    "c": "",
+    "m": [
+     "Generate 5 prompts for different tasks",
+     "Compare two AI answers: vague prompt versus built prompt",
+     "Add a Constraints field",
+     "Save your best prompts in prompts.md"
     ]
    }
   ],
