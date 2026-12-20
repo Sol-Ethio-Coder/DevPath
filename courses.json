@@ -191,7 +191,8 @@
   ],
   "final": "Build and deploy a polished multi-page React portfolio or dashboard that uses a public API, loading and error states, responsive layout, accessible forms and a README with screenshots.",
   "lvl": "Beginner",
-  "status": "Complete"
+  "status": "Complete",
+  "brief": "Client: a local training centre needs a responsive course catalogue.\n\n- Show at least 6 courses from a JSON file or public API\n- Add search and a category filter\n- Mobile friendly and accessible (Lighthouse 90+)\n- Deployed, with a README and screenshots"
  },
  "backend": {
   "n": "Backend",
@@ -204,6 +205,17 @@
      "CLI that reads a JSON file and prints stats",
      "Add a package with npm i",
      "Use environment variables"
+    ],
+    "q": [
+     {
+      "q": "Which command creates a package.json quickly?",
+      "a": [
+       "node init",
+       "npm init -y",
+       "npm start --new"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -214,6 +226,17 @@
      "Notes API with 4 CRUD routes in memory",
      "Test with Thunder Client or curl",
      "Return proper status codes (201, 404)"
+    ],
+    "q": [
+     {
+      "q": "Which status code means a resource was created?",
+      "a": [
+       "200",
+       "404",
+       "201"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -224,6 +247,17 @@
      "Move Notes API to MongoDB",
      "Add search by title",
      "Add pagination with limit/skip"
+    ],
+    "q": [
+     {
+      "q": "Where should the MongoDB connection string be stored?",
+      "a": [
+       "In a .env file kept out of Git",
+       "In the frontend code",
+       "In index.html"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -234,6 +268,17 @@
      "Register and login endpoints",
      "Protect the notes routes",
      "Each user sees only their notes"
+    ],
+    "q": [
+     {
+      "q": "How should passwords be stored?",
+      "a": [
+       "As plain text",
+       "As bcrypt hashes",
+       "As base64"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -244,6 +289,17 @@
      "Add validation to every POST",
      "Write a README with endpoint list",
      "Deploy and test the live URL"
+    ],
+    "q": [
+     {
+      "q": "Why validate input on the server?",
+      "a": [
+       "It makes the API faster",
+       "Browsers already do it perfectly",
+       "Clients can send bad or malicious data"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -260,7 +316,8 @@
   ],
   "final": "A documented, authenticated REST API with a database, validation, and a live deployed URL.",
   "lvl": "Intermediate",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a small shop needs an inventory API.\n\n- Products with full CRUD in MongoDB\n- JWT login for the owner\n- Input validation and clear errors\n- Documented endpoints and a live URL"
  },
  "fullstack": {
   "n": "Full stack",
@@ -273,6 +330,17 @@
      "Inspect 3 real requests in DevTools",
      "Create a GitHub repo and push",
      "Write a short README"
+    ],
+    "q": [
+     {
+      "q": "Which HTTP method is normally used to create data?",
+      "a": [
+       "GET",
+       "POST",
+       "DELETE"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -283,6 +351,17 @@
      "Plan a habit tracker",
      "Sketch 3 screens on paper",
      "List models and routes"
+    ],
+    "q": [
+     {
+      "q": "What should you write before coding a full stack app?",
+      "a": [
+       "Only the CSS",
+       "The deployment script",
+       "User stories, models and routes"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -293,6 +372,17 @@
      "Implement all habit routes",
      "Seed 5 sample habits",
      "Test every route"
+    ],
+    "q": [
+     {
+      "q": "Which route would create a habit?",
+      "a": [
+       "POST /api/habits",
+       "GET /api/habits",
+       "DELETE /api/habits/1"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -303,6 +393,17 @@
      "List, add, complete, delete habits",
      "Show streak counts",
      "Handle failed requests nicely"
+    ],
+    "q": [
+     {
+      "q": "Where should API calls live in the frontend?",
+      "a": [
+       "Copied into every component",
+       "In one shared helper file",
+       "Inside the HTML head"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -313,6 +414,17 @@
      "Deploy both parts",
      "Test on your phone",
      "Add screenshots to README"
+    ],
+    "q": [
+     {
+      "q": "Why set CORS for your live frontend domain?",
+      "a": [
+       "To make the API faster",
+       "To encrypt passwords",
+       "So the browser allows it to call your API"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -329,7 +441,8 @@
   ],
   "final": "A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots.",
   "lvl": "Intermediate",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a school club needs an event sign-up app.\n\n- Create and list events\n- Sign-up form with validation\n- Data saved in a database\n- Frontend and API both deployed"
  },
  "mern": {
   "n": "MERN",
@@ -342,6 +455,17 @@
      "Create both folders and run both servers",
      "Add a /api/health route",
      "Fetch it from React"
+    ],
+    "q": [
+     {
+      "q": "What does the M in MERN stand for?",
+      "a": [
+       "MySQL",
+       "MongoDB",
+       "Markdown"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -352,6 +476,17 @@
      "User and Post models",
      "Seed data script",
      "Query with populate()"
+    ],
+    "q": [
+     {
+      "q": "What does Mongoose provide?",
+      "a": [
+       "A React router",
+       "A CSS framework",
+       "Schemas and models for MongoDB"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -362,6 +497,17 @@
      "Full CRUD for posts",
      "Pagination and search",
      "Test with Thunder Client"
+    ],
+    "q": [
+     {
+      "q": "What do controllers help with?",
+      "a": [
+       "Keeping route logic organised",
+       "Styling pages",
+       "Hosting the database"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -372,6 +518,17 @@
      "Feed and post detail pages",
      "Create-post form",
      "Loading and error UI"
+    ],
+    "q": [
+     {
+      "q": "Which library handles pages in the React client?",
+      "a": [
+       "Express Router",
+       "React Router",
+       "Mongoose"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -382,6 +539,17 @@
      "Register, login, logout flow",
      "Only owners can edit posts",
      "Deploy all three pieces"
+    ],
+    "q": [
+     {
+      "q": "Where is the MERN client deployed in this course?",
+      "a": [
+       "MongoDB Atlas",
+       "The mongo shell",
+       "Vercel"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -398,7 +566,8 @@
   ],
   "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README.",
   "lvl": "Advanced",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a study group needs a shared resource board.\n\n- Register and log in\n- Post, edit and delete resources\n- Only owners can edit their posts\n- Deployed on Vercel, Render and Atlas"
  },
  "ai": {
   "n": "AI Essentials",
@@ -412,6 +581,17 @@
      "Open teachablemachine.withgoogle.com and train an image classifier with your webcam",
      "Test it with tricky inputs and note when it fails",
      "Write 5 sentences explaining the difference between rules and learning"
+    ],
+    "q": [
+     {
+      "q": "Learning from labelled examples is called:",
+      "a": [
+       "Unsupervised learning",
+       "Supervised learning",
+       "Reinforcement learning"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -423,6 +603,17 @@
      "Explain overfitting to a friend using a student who memorises past exam answers",
      "Compute accuracy, precision and recall by hand for 40 true positives, 10 false positives and 20 false negatives",
      "List 3 ways a face recognition dataset could be biased"
+    ],
+    "q": [
+     {
+      "q": "Why keep separate test data?",
+      "a": [
+       "To make training faster",
+       "To collect more labels",
+       "To check the model on unseen data"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -434,6 +625,17 @@
      "Open Google Colab and run a 5-line \"Hello AI\" notebook",
      "Complete the Kaggle \"Intro to Machine Learning\" first lesson",
      "Draw a network with 2 inputs, 3 hidden neurons and 1 output"
+    ],
+    "q": [
+     {
+      "q": "How are neural network weights adjusted?",
+      "a": [
+       "By backpropagation during training",
+       "By typing them by hand",
+       "With HTML tags"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -445,6 +647,17 @@
      "Write a one-page personal AI use policy for your studies",
      "Find and fix one error in an AI-written explanation",
      "Final: write a 300-word summary of what you learned"
+    ],
+    "q": [
+     {
+      "q": "What is a hallucination?",
+      "a": [
+       "A slow response",
+       "A confident but false AI statement",
+       "A model update"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -461,7 +674,8 @@
   ],
   "final": "Write and publish a 1-page article or README explaining one real AI application: how it learns, its risks and your own tested example, with a GitHub repo and a live page.",
   "lvl": "Beginner",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a school wants a one-page guide on using AI well.\n\n- Explain 3 AI uses with examples\n- Include risks and a checklist\n- Show one example you tested yourself\n- Published as a web page"
  },
  "python": {
   "n": "Python",
@@ -475,6 +689,17 @@
      "Write a BMI calculator that reads weight and height",
      "Write a grade program that prints A, B, C or F from a score",
      "Build a simple tip splitter for a group bill"
+    ],
+    "q": [
+     {
+      "q": "What does input() always return?",
+      "a": [
+       "An integer",
+       "Text (a string)",
+       "A boolean"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -486,6 +711,17 @@
      "Store 5 students as dictionaries and print those above 70",
      "Use a comprehension to build a list of even numbers from 1 to 50",
      "Build a word counter that counts how often each word appears in a sentence"
+    ],
+    "q": [
+     {
+      "q": "Which creates a list of squares?",
+      "a": [
+       "squares(1, 6)",
+       "list.squares(5)",
+       "[n * n for n in range(1, 6)]"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -497,6 +733,17 @@
      "Build a contact book that saves names and phone numbers to a JSON file",
      "Add error handling so bad input never crashes the program",
      "Create a virtual environment and install the requests package"
+    ],
+    "q": [
+     {
+      "q": "Why use a with block for files?",
+      "a": [
+       "It closes the file automatically",
+       "It makes the file read-only",
+       "It encrypts the file"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -508,6 +755,17 @@
      "Build a command-line to-do app that saves to JSON",
      "Fetch data from a public API and print a clean summary",
      "Push the project to GitHub with a README"
+    ],
+    "q": [
+     {
+      "q": "What must the first parameter of a class method be?",
+      "a": [
+       "this",
+       "self",
+       "cls_name"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -524,7 +782,8 @@
   ],
   "final": "Build and publish a Python command-line or script project (for example a study planner or API data reporter) on GitHub with a README, usage examples and at least 5 functions or classes.",
   "lvl": "Beginner",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a teacher needs a script to process exam marks.\n\n- Read marks from a CSV file\n- Print average, highest and lowest\n- Save a summary file\n- Handle bad input and write a README"
  },
  "data": {
   "n": "Data Science Basics",
@@ -538,6 +797,17 @@
      "Download a CSV from kaggle.com/datasets and load it with read_csv",
      "Print the shape, info and describe output and write 3 observations",
      "Write the question your dataset could answer"
+    ],
+    "q": [
+     {
+      "q": "Which library is used for tables (DataFrames)?",
+      "a": [
+       "matplotlib",
+       "pandas",
+       "requests"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -549,6 +819,17 @@
      "Fix types, trim text and remove duplicates",
      "Write a short cleaning log of what you changed and why",
      "Save the result as clean.csv"
+    ],
+    "q": [
+     {
+      "q": "Which call counts missing values per column?",
+      "a": [
+       "df.count_all()",
+       "df.fill()",
+       "df.isna().sum()"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -560,6 +841,17 @@
      "Draw a histogram of one numeric column",
      "Draw a scatter plot of two columns and describe the pattern",
      "Write a 5-sentence insight summary for a non-technical reader"
+    ],
+    "q": [
+     {
+      "q": "Which chart suits change over time?",
+      "a": [
+       "Line chart",
+       "Pie chart",
+       "Histogram"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -571,6 +863,17 @@
      "Check which two columns correlate most strongly",
      "Train a linear regression and report the test error",
      "Write a report in Colab with charts, findings and limitations"
+    ],
+    "q": [
+     {
+      "q": "Does correlation prove cause?",
+      "a": [
+       "Yes",
+       "No",
+       "Only above 0.5"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -587,7 +890,8 @@
   ],
   "final": "Publish a Colab or Jupyter notebook that analyses a real dataset end to end (question, cleaning, 3 charts, a simple model, and a written conclusion), with a GitHub repo and README.",
   "lvl": "Intermediate",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: an NGO wants insights from a public dataset.\n\n- Clean the data and document your steps\n- Draw 3 clear charts\n- Add one simple statistic or model\n- Finish with a one-page conclusion"
  },
  "llm": {
   "n": "LLM Foundations",
@@ -601,6 +905,17 @@
      "Test one fact you know well and one obscure fact and compare the answers",
      "Give the same question to two models and compare the results",
      "Write 5 tasks LLMs are good at and 5 where you would not trust them"
+    ],
+    "q": [
+     {
+      "q": "What do LLMs repeatedly predict?",
+      "a": [
+       "The next image",
+       "The next token",
+       "The next file"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -612,6 +927,17 @@
      "Ask for a study plan and refine it three times",
      "Make a prompt that returns valid JSON with name, topic and difficulty",
      "Save your 5 best prompts in a prompts.md file"
+    ],
+    "q": [
+     {
+      "q": "Which helps a model copy your desired format?",
+      "a": [
+       "A longer greeting",
+       "Capital letters",
+       "Examples in the prompt"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -623,6 +949,17 @@
      "Write a script that sends one question and prints the answer",
      "Add a system prompt so it acts as a coding tutor",
      "Build a command-line chat that keeps the message history"
+    ],
+    "q": [
+     {
+      "q": "Where should an API key live?",
+      "a": [
+       "In server environment variables",
+       "In frontend JavaScript",
+       "In a public README"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -634,6 +971,17 @@
      "Write 10 questions and note which chunk answers each one",
      "Draft a prompt that answers only from supplied text and cites it",
      "Write a test list of 20 questions to check your assistant"
+    ],
+    "q": [
+     {
+      "q": "What does RAG do first?",
+      "a": [
+       "Deletes old chats",
+       "Retrieves relevant text",
+       "Trains a new model"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -650,7 +998,8 @@
   ],
   "final": "Build and deploy a small LLM-powered assistant (for example a study helper that answers from your own notes), with the API key kept on the server, a README, 20 evaluation questions and a live link.",
   "lvl": "Intermediate",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a learner wants a helper that answers from their own notes.\n\n- Retrieve the most relevant notes\n- Answer only from them and cite them\n- Keep the API key on the server\n- Include 20 test questions with scores"
  },
  "prompt": {
   "n": "Prompt Engineering",
@@ -664,6 +1013,17 @@
      "Ask the same question with a weak and a strong prompt and compare the results",
      "Write a prompt that makes an AI explain a topic from your studies to a 10-year-old",
      "Create a prompt checklist and keep it in prompts.md"
+    ],
+    "q": [
+     {
+      "q": "Which belongs in a strong prompt?",
+      "a": [
+       "Only a single word",
+       "Role, task, context, format and constraints",
+       "Random emojis"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -675,6 +1035,17 @@
      "Solve a word problem with and without step-by-step reasoning and compare",
      "Wrap a pasted text in tags and ask for a summary",
      "Chain three prompts to produce a blog post: outline, draft, edit"
+    ],
+    "q": [
+     {
+      "q": "What are few-shot examples?",
+      "a": [
+       "A smaller model",
+       "A type of API key",
+       "Sample inputs and outputs inside the prompt"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -686,6 +1057,17 @@
      "Test it on messy text and note when it fails",
      "Add the rule \"use null if missing\" and test again",
      "Write a small Python function that validates the JSON and retries once"
+    ],
+    "q": [
+     {
+      "q": "What should you do with JSON output?",
+      "a": [
+       "Parse and validate it",
+       "Trust it blindly",
+       "Ignore it"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -697,6 +1079,17 @@
      "Write a system prompt for a study helper and test it with 5 questions",
      "Use a coding prompt to explain an error message from your own code",
      "Build a prompt library file organised by task"
+    ],
+    "q": [
+     {
+      "q": "What does a system prompt set?",
+      "a": [
+       "The model size",
+       "Standing rules and role for an assistant",
+       "The internet speed"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -708,6 +1101,17 @@
      "Score three versions of the prompt and record the results in a table",
      "Try a prompt-injection sentence inside a pasted document and make your prompt resist it",
      "Write a one-page prompt engineering guide from what you learned"
+    ],
+    "q": [
+     {
+      "q": "What is prompt injection?",
+      "a": [
+       "A faster prompt",
+       "A type of quiz",
+       "Text that tries to override your instructions"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -724,6 +1128,7 @@
   ],
   "final": "Publish a Prompt Library site or GitHub repo with at least 10 tested prompt templates, a test set with scores for 3 of them, and a README explaining how to use them safely.",
   "lvl": "Beginner",
-  "status": "Expanding"
+  "status": "Expanding",
+  "brief": "Client: a team wants a reusable prompt kit.\n\n- 10 templates with variables\n- A test set with scores for 3 prompts\n- Safety notes on injection and privacy\n- Published as a site or GitHub repo"
  }
 }

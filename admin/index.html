@@ -115,9 +115,11 @@ function stepEd(T){
   <label for="sw">Notes</label><textarea id="sw"></textarea>
   <label for="sc">Code snippet</label><textarea id="sc"></textarea>
   <label for="sm">Mini-project tasks (one per line)</label><textarea id="sm"></textarea>
+  <label for="sq">Quiz (one per line: Question | option | option | option | correct option number)</label><textarea id="sq"></textarea>
   <div class="row"><button id="up">Move up</button><button id="dn">Move down</button><button id="ds" class="d">Delete step</button></div>`;
   bind('st',()=>s.t,v=>s.t=v);bind('sw',()=>s.w,v=>s.w=v);bind('sc',()=>s.c,v=>s.c=v);
   bind('sm',()=>s.m.join('\n'),v=>s.m=v.split('\n').map(x=>x.trim()).filter(Boolean));
+  bind('sq',()=>(s.q||[]).map(x=>[x.q,...x.a,x.c+1].join(' | ')).join('\n'),v=>{s.q=v.split('\n').map(l=>{const p=l.split('|').map(x=>x.trim());const c=+p.pop()-1,q=p.shift();return{q,a:p,c}}).filter(x=>x.q&&x.a.length>=2&&x.c>=0&&x.c<x.a.length)});
   const mv=d=>{const j=si+d;if(j<0||j>=T.steps.length)return;[T.steps[si],T.steps[j]]=[T.steps[j],T.steps[si]];si=j;save();draw()};
   $('#up').onclick=()=>mv(-1);$('#dn').onclick=()=>mv(1);
   $('#ds').onclick=()=>{if(confirm('Delete this step?')){T.steps.splice(si,1);save();draw()}};
