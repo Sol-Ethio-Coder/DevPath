@@ -192,7 +192,12 @@
   "final": "Build and deploy a polished multi-page React portfolio or dashboard that uses a public API, loading and error states, responsive layout, accessible forms and a README with screenshots.",
   "lvl": "Beginner",
   "status": "Complete",
-  "brief": "Client: a local training centre needs a responsive course catalogue.\n\n- Show at least 6 courses from a JSON file or public API\n- Add search and a category filter\n- Mobile friendly and accessible (Lighthouse 90+)\n- Deployed, with a README and screenshots"
+  "brief": "Client: a local training centre needs a responsive course catalogue.\n\n- Show at least 6 courses from a JSON file or public API\n- Add search and a category filter\n- Mobile friendly and accessible (Lighthouse 90+)\n- Deployed, with a README and screenshots",
+  "icon": "🌐",
+  "g": [
+   "#1e7f4f",
+   "#0f4c75"
+  ]
  },
  "backend": {
   "n": "Backend",
@@ -317,7 +322,12 @@
   "final": "A documented, authenticated REST API with a database, validation, and a live deployed URL.",
   "lvl": "Intermediate",
   "status": "Expanding",
-  "brief": "Client: a small shop needs an inventory API.\n\n- Products with full CRUD in MongoDB\n- JWT login for the owner\n- Input validation and clear errors\n- Documented endpoints and a live URL"
+  "brief": "Client: a small shop needs an inventory API.\n\n- Products with full CRUD in MongoDB\n- JWT login for the owner\n- Input validation and clear errors\n- Documented endpoints and a live URL",
+  "icon": "⚙️",
+  "g": [
+   "#334e68",
+   "#102a43"
+  ]
  },
  "fullstack": {
   "n": "Full stack",
@@ -442,7 +452,12 @@
   "final": "A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots.",
   "lvl": "Intermediate",
   "status": "Expanding",
-  "brief": "Client: a school club needs an event sign-up app.\n\n- Create and list events\n- Sign-up form with validation\n- Data saved in a database\n- Frontend and API both deployed"
+  "brief": "Client: a school club needs an event sign-up app.\n\n- Create and list events\n- Sign-up form with validation\n- Data saved in a database\n- Frontend and API both deployed",
+  "icon": "🧩",
+  "g": [
+   "#7b2cbf",
+   "#240046"
+  ]
  },
  "mern": {
   "n": "MERN",
@@ -567,7 +582,12 @@
   "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README.",
   "lvl": "Advanced",
   "status": "Expanding",
-  "brief": "Client: a study group needs a shared resource board.\n\n- Register and log in\n- Post, edit and delete resources\n- Only owners can edit their posts\n- Deployed on Vercel, Render and Atlas"
+  "brief": "Client: a study group needs a shared resource board.\n\n- Register and log in\n- Post, edit and delete resources\n- Only owners can edit their posts\n- Deployed on Vercel, Render and Atlas",
+  "icon": "🍃",
+  "g": [
+   "#2d6a4f",
+   "#081c15"
+  ]
  },
  "ai": {
   "n": "AI Essentials",
@@ -675,7 +695,12 @@
   "final": "Write and publish a 1-page article or README explaining one real AI application: how it learns, its risks and your own tested example, with a GitHub repo and a live page.",
   "lvl": "Beginner",
   "status": "Expanding",
-  "brief": "Client: a school wants a one-page guide on using AI well.\n\n- Explain 3 AI uses with examples\n- Include risks and a checklist\n- Show one example you tested yourself\n- Published as a web page"
+  "brief": "Client: a school wants a one-page guide on using AI well.\n\n- Explain 3 AI uses with examples\n- Include risks and a checklist\n- Show one example you tested yourself\n- Published as a web page",
+  "icon": "🤖",
+  "g": [
+   "#0077b6",
+   "#03045e"
+  ]
  },
  "python": {
   "n": "Python",
@@ -783,7 +808,12 @@
   "final": "Build and publish a Python command-line or script project (for example a study planner or API data reporter) on GitHub with a README, usage examples and at least 5 functions or classes.",
   "lvl": "Beginner",
   "status": "Expanding",
-  "brief": "Client: a teacher needs a script to process exam marks.\n\n- Read marks from a CSV file\n- Print average, highest and lowest\n- Save a summary file\n- Handle bad input and write a README"
+  "brief": "Client: a teacher needs a script to process exam marks.\n\n- Read marks from a CSV file\n- Print average, highest and lowest\n- Save a summary file\n- Handle bad input and write a README",
+  "icon": "🐍",
+  "g": [
+   "#3776ab",
+   "#ffd43b"
+  ]
  },
  "data": {
   "n": "Data Science Basics",
@@ -891,7 +921,12 @@
   "final": "Publish a Colab or Jupyter notebook that analyses a real dataset end to end (question, cleaning, 3 charts, a simple model, and a written conclusion), with a GitHub repo and README.",
   "lvl": "Intermediate",
   "status": "Expanding",
-  "brief": "Client: an NGO wants insights from a public dataset.\n\n- Clean the data and document your steps\n- Draw 3 clear charts\n- Add one simple statistic or model\n- Finish with a one-page conclusion"
+  "brief": "Client: an NGO wants insights from a public dataset.\n\n- Clean the data and document your steps\n- Draw 3 clear charts\n- Add one simple statistic or model\n- Finish with a one-page conclusion",
+  "icon": "📊",
+  "g": [
+   "#e07a5f",
+   "#3d405b"
+  ]
  },
  "llm": {
   "n": "LLM Foundations",
@@ -999,7 +1034,12 @@
   "final": "Build and deploy a small LLM-powered assistant (for example a study helper that answers from your own notes), with the API key kept on the server, a README, 20 evaluation questions and a live link.",
   "lvl": "Intermediate",
   "status": "Expanding",
-  "brief": "Client: a learner wants a helper that answers from their own notes.\n\n- Retrieve the most relevant notes\n- Answer only from them and cite them\n- Keep the API key on the server\n- Include 20 test questions with scores"
+  "brief": "Client: a learner wants a helper that answers from their own notes.\n\n- Retrieve the most relevant notes\n- Answer only from them and cite them\n- Keep the API key on the server\n- Include 20 test questions with scores",
+  "icon": "💬",
+  "g": [
+   "#6a4c93",
+   "#1982c4"
+  ]
  },
  "prompt": {
   "n": "Prompt Engineering",
@@ -1129,6 +1169,413 @@
   "final": "Publish a Prompt Library site or GitHub repo with at least 10 tested prompt templates, a test set with scores for 3 of them, and a README explaining how to use them safely.",
   "lvl": "Beginner",
   "status": "Expanding",
-  "brief": "Client: a team wants a reusable prompt kit.\n\n- 10 templates with variables\n- A test set with scores for 3 prompts\n- Safety notes on injection and privacy\n- Published as a site or GitHub repo"
+  "brief": "Client: a team wants a reusable prompt kit.\n\n- 10 templates with variables\n- A test set with scores for 3 prompts\n- Safety notes on injection and privacy\n- Published as a site or GitHub repo",
+  "icon": "✍️",
+  "g": [
+   "#c8312b",
+   "#5a189a"
+  ]
+ },
+ "git": {
+  "n": "Git & GitHub",
+  "icon": "🌿",
+  "g": [
+   "#f05133",
+   "#3d0c02"
+  ],
+  "lvl": "Beginner",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Git basics",
+    "w": "Git records the history of your project so you can undo mistakes and work with others.\n\n```bash\ngit init\ngit add .\ngit commit -m \"Add homepage\"\ngit status\ngit log --oneline\n```\n\nWrite commit messages that say what changed. Put files you never want to share, such as `.env` and `node_modules`, in a `.gitignore` file.",
+    "c": "",
+    "m": [
+     "Create a folder and run git init",
+     "Make 3 commits with clear messages",
+     "Add a .gitignore that excludes .env and node_modules"
+    ],
+    "q": [
+     {
+      "q": "Which command saves a snapshot of staged changes?",
+      "a": [
+       "git commit",
+       "git push",
+       "git clone"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Branches and GitHub",
+    "w": "A branch lets you try changes without touching the main code.\n\n```bash\ngit switch -c add-footer\ngit add . && git commit -m \"Add footer\"\ngit switch main && git merge add-footer\ngit remote add origin https://github.com/YOU/repo.git\ngit push -u origin main\n```\n\nOn GitHub, a **pull request** asks for your branch to be reviewed and merged. Use `git pull` to download others' changes.",
+    "c": "",
+    "m": [
+     "Create a branch, change a file and merge it",
+     "Push the repo to GitHub",
+     "Open a pull request from a branch and merge it"
+    ],
+    "q": [
+     {
+      "q": "What is a pull request?",
+      "a": [
+       "A download of the repo",
+       "A request to review and merge a branch",
+       "A deleted commit"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Publish your first repo",
+    "w": "## What you will build\n\nA clean, public project repository that others can understand and run.\n\n## Build it step by step\n\n- Create a repo called `my-first-project` with a README\n- Add a license (MIT is common) and a `.gitignore`\n- Work on a branch called `feature/about`, then open a pull request and merge it\n- Add 3 labelled issues for future ideas\n\n```text\n# README outline\nProject name, one-line description, screenshot, how to run it, what you learned\n```",
+    "c": "",
+    "m": [
+     "Create the repo with README, license and .gitignore",
+     "Merge one pull request",
+     "Add a screenshot to the README",
+     "Share the link with a friend and ask for feedback"
+    ]
+   }
+  ],
+  "final": "Publish a well-documented open source style repo with at least 10 commits, 2 merged pull requests, a README with screenshots and 3 issues.",
+  "brief": "Client: a study group needs a shared repository for their notes.\n\n- Clear README and folder structure\n- Contribution guide\n- At least 2 merged pull requests\n- Issues used to plan work"
+ },
+ "sql": {
+  "n": "SQL & Databases",
+  "icon": "🗄️",
+  "g": [
+   "#00798c",
+   "#003d5b"
+  ],
+  "lvl": "Beginner",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Tables and SELECT",
+    "w": "A relational database stores data in tables of rows and columns. SQL is the language to ask questions.\n\n```sql\nCREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT, year INTEGER);\nINSERT INTO books (title, year) VALUES ('Fiction Basics', 2020);\nSELECT title FROM books WHERE year >= 2020 ORDER BY title;\n```\n\nA **primary key** uniquely identifies each row.",
+    "c": "",
+    "m": [
+     "Install DB Browser for SQLite or use sqliteonline.com",
+     "Create a books table with 5 rows",
+     "Write 3 SELECT queries using WHERE and ORDER BY"
+    ],
+    "q": [
+     {
+      "q": "Which clause filters rows?",
+      "a": [
+       "ORDER BY",
+       "WHERE",
+       "SELECT"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Joins and grouping",
+    "w": "Joins combine tables using keys. GROUP BY summarises rows.\n\n```sql\nSELECT authors.name, COUNT(books.id) AS total\nFROM authors JOIN books ON books.author_id = authors.id\nGROUP BY authors.name;\n```\n\nA **foreign key** such as `author_id` points to the primary key of another table. Always use parameters, never string-join user input, in code.",
+    "c": "",
+    "m": [
+     "Create an authors table and link books with author_id",
+     "Write a JOIN that lists books with author names",
+     "Count books per author with GROUP BY"
+    ],
+    "q": [
+     {
+      "q": "What does a foreign key do?",
+      "a": [
+       "Encrypts a column",
+       "Sorts a table",
+       "Links a row to a row in another table"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Library database",
+    "w": "## What you will build\n\nA small library database with authors, books and loans.\n\n## Build it step by step\n\n- Design 3 tables: authors, books, loans\n- Insert at least 5 authors and 10 books\n- Answer questions with SQL\n\n```sql\n-- Which books are currently on loan?\nSELECT b.title FROM loans l JOIN books b ON b.id = l.book_id WHERE l.returned = 0;\n```",
+    "c": "",
+    "m": [
+     "Draw the 3 tables and their keys on paper",
+     "Create them in SQLite and add sample data",
+     "Write 5 queries that answer real questions",
+     "Export the .sql file to GitHub"
+    ]
+   }
+  ],
+  "final": "Design and publish a database for a real small business (tables, relationships, sample data and 10 useful queries) with a README and diagram.",
+  "brief": "Client: a small bookshop needs a database.\n\n- Tables for books, customers and orders\n- Keys and relationships\n- 10 queries for sales reports\n- Diagram and README"
+ },
+ "cyber": {
+  "n": "Cybersecurity Basics",
+  "icon": "🔐",
+  "g": [
+   "#16213e",
+   "#e94560"
+  ],
+  "lvl": "Beginner",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Protect accounts",
+    "w": "Most attacks target people, not machines.\n\n- Use a **password manager** and long unique passphrases\n- Turn on **two-factor authentication** for email, GitHub and banking\n- Spot **phishing**: urgent messages, odd links, requests for codes or passwords\n- Keep phone and computer updated\n\nNever share one-time codes with anyone, even someone claiming to be support.",
+    "c": "",
+    "m": [
+     "Turn on 2FA for your email and GitHub",
+     "Install a password manager and change your 3 most important passwords",
+     "Collect 3 phishing examples and list their warning signs"
+    ],
+    "q": [
+     {
+      "q": "Which is the safest way to use passwords?",
+      "a": [
+       "A unique one per site, in a password manager",
+       "One strong one everywhere",
+       "Writing them in a chat"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Web security basics",
+    "w": "Never trust input from users.\n\n```js\n// Dangerous: user text inside SQL\ndb.query(\"SELECT * FROM users WHERE name = '\" + name + \"'\");\n// Safe: parameterised query\ndb.query(\"SELECT * FROM users WHERE name = ?\", [name]);\n```\n\n- Use **HTTPS** everywhere\n- Prevent **XSS** by using `textContent`, not `innerHTML`, for user text\n- Hash passwords with bcrypt and keep secrets in environment variables\n- Learn the OWASP Top 10 at owasp.org",
+    "c": "",
+    "m": [
+     "Find innerHTML uses in an old project and fix them",
+     "Rewrite one SQL string query as a parameterised query",
+     "Read the OWASP Top 10 summary and list 3 risks"
+    ],
+    "q": [
+     {
+      "q": "How do you prevent SQL injection?",
+      "a": [
+       "Hide the database",
+       "Use parameterised queries",
+       "Use shorter names"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Security check of your site",
+    "w": "## What you will build\n\nA one-page security audit of your own DevPath project.\n\n## Build it step by step\n\n- Check the site loads over HTTPS\n- Search the code for API keys and passwords\n- Test every form with strange input such as `<b>test</b>`\n- Run a free scan such as securityheaders.com\n\n## Report template\n\n```text\nFinding | Risk (low/med/high) | How I fixed it\n```",
+    "c": "",
+    "m": [
+     "Complete the 4 checks",
+     "Write at least 3 findings in the table",
+     "Fix the two most important findings",
+     "Publish the report in your repo"
+    ]
+   }
+  ],
+  "final": "Publish a security audit report for one of your projects with at least 5 findings, fixes and before and after proof.",
+  "brief": "Client: a school wants its small website checked for security problems.\n\n- Review login, forms and secrets\n- At least 5 findings ranked by risk\n- Fixes or clear recommendations\n- A plain-language summary"
+ },
+ "ts": {
+  "n": "TypeScript",
+  "icon": "🔷",
+  "g": [
+   "#3178c6",
+   "#0b2447"
+  ],
+  "lvl": "Intermediate",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Types basics",
+    "w": "TypeScript is JavaScript with types, so many bugs are caught before you run the code.\n\n```ts\nlet name: string = \"Sol\";\nconst scores: number[] = [70, 85];\ninterface Student { name: string; grade: number; email?: string }\nconst s: Student = { name: \"Hana\", grade: 11 };\nlet id: string | number = 101;\n```\n\nSetup: `npm i -D typescript` then `npx tsc --init` and compile with `npx tsc`.",
+    "c": "",
+    "m": [
+     "Install TypeScript and compile a hello.ts file",
+     "Define a Student interface and 3 typed objects",
+     "Fix 3 type errors the compiler finds"
+    ],
+    "q": [
+     {
+      "q": "What is TypeScript?",
+      "a": [
+       "A CSS tool",
+       "A database",
+       "JavaScript with static types"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "Functions, generics and React",
+    "w": "Type function inputs and outputs.\n\n```ts\nfunction average(nums: number[]): number {\n  return nums.reduce((a, b) => a + b, 0) / nums.length;\n}\nfunction first<T>(items: T[]): T { return items[0]; }\n```\n\nA **generic** like `T` keeps the type flexible. Create a typed React app with `npm create vite@latest app -- --template react-ts`.",
+    "c": "",
+    "m": [
+     "Type 3 functions with parameters and return types",
+     "Write a generic function and test it with numbers and strings",
+     "Create a react-ts app and type its props"
+    ],
+    "q": [
+     {
+      "q": "What does <T> in a function mean?",
+      "a": [
+       "A generic type parameter",
+       "A template tag",
+       "A timer"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Typed to-do app",
+    "w": "## What you will build\n\nA to-do list in React and TypeScript with fully typed props and state.\n\n```tsx\ntype Task = { id: number; text: string; done: boolean };\nconst [tasks, setTasks] = useState<Task[]>([]);\nfunction TaskItem({ task }: { task: Task }) { return <li>{task.text}</li>; }\n```",
+    "c": "",
+    "m": [
+     "Create a react-ts app",
+     "Type the task state and component props",
+     "Add, complete and delete tasks",
+     "Deploy it to Vercel"
+    ]
+   }
+  ],
+  "final": "Build and deploy a typed React app (or typed Express API) with interfaces, generics where useful and no `any` types.",
+  "brief": "Client: a team wants a safer version of their JavaScript tool.\n\n- Convert to TypeScript\n- No any types\n- Typed API responses\n- README explaining the types"
+ },
+ "ux": {
+  "n": "UI/UX Design",
+  "icon": "🎨",
+  "g": [
+   "#ff6b6b",
+   "#4d194d"
+  ],
+  "lvl": "Beginner",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Design principles",
+    "w": "Good design helps people finish tasks easily.\n\n- **Hierarchy:** the most important thing is biggest or boldest\n- **Contrast:** text needs at least 4.5:1 contrast with its background\n- **Spacing and alignment:** consistent gaps make pages calm\n- **Consistency:** the same thing looks and works the same everywhere\n- **Accessibility:** design for small screens, keyboards and low vision\n\nTalk to real users first; do not guess.",
+    "c": "",
+    "m": [
+     "Pick an app you use and list 3 design problems",
+     "Check the contrast of your own site colours",
+     "Write 3 questions to ask a real user"
+    ],
+    "q": [
+     {
+      "q": "What contrast ratio does WCAG AA need for body text?",
+      "a": [
+       "1.5:1",
+       "4.5:1",
+       "2:1"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Wireframes to prototypes",
+    "w": "Plan before you style.\n\n- Sketch screens on paper, then make **wireframes** (grey boxes)\n- Draw the **user flow**: from first screen to goal\n- Build a clickable **prototype** in Figma (free)\n- **Test with 5 people**, watch where they get stuck, then fix it\n\nUse an 8px spacing grid and 2 or 3 fonts at most.",
+    "c": "",
+    "m": [
+     "Sketch 3 screens for a bus-ticket app",
+     "Build them in Figma and link them into a flow",
+     "Test with 3 people and write down what confused them"
+    ],
+    "q": [
+     {
+      "q": "Why test a prototype with users?",
+      "a": [
+       "To save money on fonts",
+       "To avoid wireframes",
+       "To find problems before building"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Contrast checker",
+    "w": "## What you will build\n\nA colour contrast checker. Click **Try it Yourself**, pick two colours and read the result.\n\n```html\n<input type=\"color\" id=\"a\" value=\"#16233b\"> <input type=\"color\" id=\"b\" value=\"#ffffff\">\n<p id=\"res\">Sample text</p>\n<script>\nconst L=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};\nfunction go(){const x=L(a.value),y=L(b.value),r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);\n document.body.style.cssText=\"font:18px system-ui;padding:12px;background:\"+b.value+\";color:\"+a.value;\n res.textContent=\"Contrast \"+r.toFixed(2)+\":1 - \"+(r>=7?\"AAA\":r>=4.5?\"AA pass\":\"Fails AA\");}\na.oninput=b.oninput=go;go();\n</script>\n```",
+    "c": "",
+    "m": [
+     "Test 5 colour pairs and record the results",
+     "Fix a failing pair by darkening one colour",
+     "Redesign one screen of a real app in Figma",
+     "Publish before and after screenshots in your repo"
+    ]
+   }
+  ],
+  "final": "Publish a UX case study: research with 5 users, wireframes, a Figma prototype, test results and a redesign with before and after images.",
+  "brief": "Client: a local clinic wants an easier appointment screen.\n\n- Interview 5 users\n- Wireframes and a clickable prototype\n- Test and improve\n- Case study with screenshots"
+ },
+ "devops": {
+  "n": "Docker & Cloud Basics",
+  "icon": "☁️",
+  "g": [
+   "#2496ed",
+   "#0b132b"
+  ],
+  "lvl": "Intermediate",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Docker basics",
+    "w": "Docker packages your app and everything it needs into a **container** that runs the same everywhere. An **image** is the recipe and a container is a running copy.\n\n```dockerfile\nFROM node:20-alpine\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --omit=dev\nCOPY . .\nEXPOSE 5000\nCMD [\"node\", \"server.js\"]\n```\n\n```bash\ndocker build -t notes-api .\ndocker run -p 5000:5000 notes-api\n```",
+    "c": "",
+    "m": [
+     "Install Docker Desktop",
+     "Containerise a small Node app",
+     "Run it and open it in your browser"
+    ],
+    "q": [
+     {
+      "q": "What is a Docker image?",
+      "a": [
+       "A packaged recipe used to start containers",
+       "A running server",
+       "A database table"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Cloud and CI",
+    "w": "Deploy to a cloud host such as Vercel or Render and keep secrets in environment variables, never in code.\n\nA **CI pipeline** runs checks automatically on every push. Example GitHub Actions file at `.github/workflows/ci.yml`:\n\n```yaml\nname: CI\non: [push]\njobs:\n  test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 20 }\n      - run: npm ci && npm test\n```",
+    "c": "",
+    "m": [
+     "Deploy a project to Render or Vercel",
+     "Add environment variables in the dashboard",
+     "Add the CI file and watch it run in the Actions tab"
+    ],
+    "q": [
+     {
+      "q": "What does CI do?",
+      "a": [
+       "Designs the UI",
+       "Runs checks automatically on every push",
+       "Stores passwords"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Containerise your Notes API",
+    "w": "## What you will build\n\nA Docker image of the Notes API from the Backend track, with automatic checks.\n\n## Build it step by step\n\n- Add the Dockerfile above plus a `.dockerignore` containing `node_modules` and `.env`\n- Build and run it locally\n- Add the GitHub Actions file\n- Deploy the container or the code to Render",
+    "c": "",
+    "m": [
+     "Write the Dockerfile and .dockerignore",
+     "Run the container and test one endpoint with curl",
+     "Add the CI workflow and get a green check",
+     "Write the run steps in your README"
+    ]
+   }
+  ],
+  "final": "Publish a project that has a Dockerfile, a passing CI pipeline, a live cloud deployment and a README explaining how to run it.",
+  "brief": "Client: a startup needs its API easy to deploy.\n\n- Dockerfile and .dockerignore\n- CI that runs tests\n- Live deployment\n- Setup instructions in the README"
  }
 }
