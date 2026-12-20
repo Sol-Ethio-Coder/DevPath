@@ -1,0 +1,226 @@
+{
+ "frontend": {
+  "n": "Frontend",
+  "steps": [
+   {
+    "t": "HTML & CSS foundations",
+    "w": "Every page is structure (HTML) plus presentation (CSS). Learn semantic tags, the box model, flexbox and grid.",
+    "c": "<section class=\"card\">\n  <h2>Hello</h2>\n</section>\n.card{display:grid;gap:1rem;padding:1rem}",
+    "m": [
+     "Build a one-page personal profile",
+     "Use header, main, footer",
+     "Make it responsive with one media query"
+    ]
+   },
+   {
+    "t": "JavaScript essentials",
+    "w": "Variables, functions, arrays, objects, and array methods (map, filter, reduce) are the core of everything after.",
+    "c": "const nums=[1,2,3,4];\nconst even=nums.filter(n=>n%2===0).map(n=>n*n);\nconsole.log(even); // [4,16]",
+    "m": [
+     "Write a tip calculator function",
+     "Filter and sort a list of 10 objects",
+     "Log results to the console"
+    ]
+   },
+   {
+    "t": "DOM & events",
+    "w": "The DOM is the live tree of your page. Select elements, listen for events, update text and classes.",
+    "c": "const btn=document.querySelector(\"#add\");\nbtn.addEventListener(\"click\",()=>{\n  list.insertAdjacentHTML(\"beforeend\",\"<li>New</li>\");\n});",
+    "m": [
+     "To-do app with add, delete, complete",
+     "Save tasks to localStorage",
+     "Filter by done/not done"
+    ]
+   },
+   {
+    "t": "React basics",
+    "w": "React builds UIs from components. State (useState) holds changing data and the screen re-renders when it changes. Setup: npm create vite@latest app -- --template react.",
+    "c": "function Counter(){\n  const [n,setN]=useState(0);\n  return <button onClick={()=>setN(n+1)}>{n}</button>;\n}",
+    "m": [
+     "Rebuild the to-do app in React",
+     "Split into TaskList and TaskItem",
+     "Pass props and lift state up"
+    ]
+   },
+   {
+    "t": "Fetching data & deploy",
+    "w": "Call public APIs with fetch inside useEffect, handle loading and error states, then deploy with Vercel or Netlify.",
+    "c": "useEffect(()=>{\n  fetch(\"https://api.github.com/users/octocat\")\n    .then(r=>r.json()).then(setUser);\n},[]);",
+    "m": [
+     "Weather or GitHub profile finder",
+     "Show loading and error messages",
+     "Deploy it live and copy the URL"
+    ]
+   }
+  ],
+  "final": "A polished multi-section React app that uses a public API, is responsive, and is deployed live."
+ },
+ "backend": {
+  "n": "Backend",
+  "steps": [
+   {
+    "t": "Node.js & npm",
+    "w": "Node runs JavaScript outside the browser. Install from nodejs.org, then npm init -y creates a project. Use modules and the fs/path built-ins.",
+    "c": "// app.js\nimport fs from \"fs\";\nconst data=JSON.parse(fs.readFileSync(\"data.json\",\"utf8\"));\nconsole.log(data.length);",
+    "m": [
+     "CLI that reads a JSON file and prints stats",
+     "Add a package with npm i",
+     "Use environment variables"
+    ]
+   },
+   {
+    "t": "Express & REST",
+    "w": "Express maps HTTP method + URL to a function. REST uses GET, POST, PUT, DELETE for resources. Setup: npm i express.",
+    "c": "import express from \"express\";\nconst app=express(); app.use(express.json());\napp.get(\"/api/notes\",(req,res)=>res.json(notes));\napp.listen(5000);",
+    "m": [
+     "Notes API with 4 CRUD routes in memory",
+     "Test with Thunder Client or curl",
+     "Return proper status codes (201, 404)"
+    ]
+   },
+   {
+    "t": "MongoDB & Mongoose",
+    "w": "MongoDB stores JSON-like documents. Mongoose adds schemas. Use a free MongoDB Atlas cluster and keep the URI in .env.",
+    "c": "const Note=mongoose.model(\"Note\",new mongoose.Schema({\n  title:{type:String,required:true},body:String\n},{timestamps:true}));",
+    "m": [
+     "Move Notes API to MongoDB",
+     "Add search by title",
+     "Add pagination with limit/skip"
+    ]
+   },
+   {
+    "t": "Authentication (JWT)",
+    "w": "Hash passwords with bcrypt, never store plain text. On login, sign a JWT; a middleware verifies it on protected routes.",
+    "c": "const hash=await bcrypt.hash(pw,10);\nconst token=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:\"7d\"});",
+    "m": [
+     "Register and login endpoints",
+     "Protect the notes routes",
+     "Each user sees only their notes"
+    ]
+   },
+   {
+    "t": "Validation, errors & deploy",
+    "w": "Validate input (zod or express-validator), centralise error handling, enable CORS, then deploy on Render or Railway with env vars.",
+    "c": "app.use((err,req,res,next)=>{\n  res.status(err.status||500).json({error:err.message});\n});",
+    "m": [
+     "Add validation to every POST",
+     "Write a README with endpoint list",
+     "Deploy and test the live URL"
+    ]
+   }
+  ],
+  "final": "A documented, authenticated REST API with a database, validation, and a live deployed URL."
+ },
+ "fullstack": {
+  "n": "Full stack",
+  "steps": [
+   {
+    "t": "How the web talks",
+    "w": "Browser sends an HTTP request, server replies with data. Learn URLs, methods, status codes, JSON, and use browser DevTools Network tab. Learn Git basics: init, add, commit, push.",
+    "c": "git init\ngit add .\ngit commit -m \"first commit\"\ngit push -u origin main",
+    "m": [
+     "Inspect 3 real requests in DevTools",
+     "Create a GitHub repo and push",
+     "Write a short README"
+    ]
+   },
+   {
+    "t": "Plan & design",
+    "w": "Before code, write user stories, sketch screens, and list your data models and API routes. Small plans prevent big rewrites.",
+    "c": "Entity: Habit {name, streak, doneDates[]}\nRoutes: GET/POST /api/habits, PUT /api/habits/:id",
+    "m": [
+     "Plan a habit tracker",
+     "Sketch 3 screens on paper",
+     "List models and routes"
+    ]
+   },
+   {
+    "t": "Build the API",
+    "w": "Create the server from your plan. Build one route at a time and test each before moving on.",
+    "c": "app.post(\"/api/habits\",async(req,res)=>{\n  res.status(201).json(await Habit.create(req.body));\n});",
+    "m": [
+     "Implement all habit routes",
+     "Seed 5 sample habits",
+     "Test every route"
+    ]
+   },
+   {
+    "t": "Build the UI",
+    "w": "Connect a frontend to the API. Keep API calls in one file, show loading and error states, and keep forms controlled.",
+    "c": "export const api=(p,o)=>fetch(import.meta.env.VITE_API+p,{\n  headers:{\"Content-Type\":\"application/json\"},...o}).then(r=>r.json());",
+    "m": [
+     "List, add, complete, delete habits",
+     "Show streak counts",
+     "Handle failed requests nicely"
+    ]
+   },
+   {
+    "t": "Ship it",
+    "w": "Deploy the API (Render) and the frontend (Vercel), set environment variables on both, and fix CORS for the live domain.",
+    "c": "app.use(cors({origin:process.env.CLIENT_URL}));",
+    "m": [
+     "Deploy both parts",
+     "Test on your phone",
+     "Add screenshots to README"
+    ]
+   }
+  ],
+  "final": "A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots."
+ },
+ "mern": {
+  "n": "MERN",
+  "steps": [
+   {
+    "t": "Project setup",
+    "w": "MERN = MongoDB, Express, React, Node. Use two folders: server and client. Setup: mkdir app && cd app; npm init -y inside server; npm create vite@latest client -- --template react.",
+    "c": "app/\n  server/ (express, mongoose, dotenv, cors)\n  client/ (vite + react)\n# server: npm i express mongoose dotenv cors",
+    "m": [
+     "Create both folders and run both servers",
+     "Add a /api/health route",
+     "Fetch it from React"
+    ]
+   },
+   {
+    "t": "Models with Mongoose",
+    "w": "Design your schemas first. Use references between collections (e.g. Post.author → User) and timestamps.",
+    "c": "const postSchema=new Schema({\n  title:String, author:{type:Schema.Types.ObjectId,ref:\"User\"}\n},{timestamps:true});",
+    "m": [
+     "User and Post models",
+     "Seed data script",
+     "Query with populate()"
+    ]
+   },
+   {
+    "t": "CRUD API",
+    "w": "Controllers keep routes tidy. Add routes, controllers, middleware folders. Always return JSON and meaningful status codes.",
+    "c": "router.route(\"/\").get(list).post(auth,create);\nrouter.route(\"/:id\").put(auth,update).delete(auth,remove);",
+    "m": [
+     "Full CRUD for posts",
+     "Pagination and search",
+     "Test with Thunder Client"
+    ]
+   },
+   {
+    "t": "React client & state",
+    "w": "Use React Router for pages, Context or Zustand for shared state, and a small api helper for fetch calls.",
+    "c": "<Routes>\n  <Route path=\"/\" element={<Feed/>}/>\n  <Route path=\"/post/:id\" element={<Post/>}/>\n</Routes>",
+    "m": [
+     "Feed and post detail pages",
+     "Create-post form",
+     "Loading and error UI"
+    ]
+   },
+   {
+    "t": "Auth & deployment",
+    "w": "Login stores a JWT (memory or httpOnly cookie). Protect routes on both sides. Deploy server on Render, client on Vercel, database on Atlas.",
+    "c": "const ProtectedRoute=({children})=>user?children:<Navigate to=\"/login\"/>;",
+    "m": [
+     "Register, login, logout flow",
+     "Only owners can edit posts",
+     "Deploy all three pieces"
+    ]
+   }
+  ],
+  "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README."
+ }
+}

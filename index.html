@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16233b">
+<title>DevPath – Self-paced web internship</title>
+<meta name="description" content="Teach yourself frontend, backend, full stack and MERN with notes, mini-projects and a final project. No account needed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f6f1;--ink:#16233b;--mute:#5b667a;--line:#cfd6cc;--green:#1e7f4f;--gold:#f2b705;--red:#c8312b;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Newsreader,Georgia,serif;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;background-attachment:fixed}
+h1,h2,h3,button,.tab{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+header{padding:28px 20px 12px;max-width:1100px;margin:auto}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1;margin:0 0 10px;font-weight:800;letter-spacing:-.03em}
+header p{max-width:60ch;margin:0;color:var(--mute)}
+.stripe{height:6px;background:linear-gradient(90deg,var(--green) 33%,var(--gold) 33% 66%,var(--red) 66%)}
+nav{display:flex;gap:8px;flex-wrap:wrap;max-width:1100px;margin:18px auto 0;padding:0 20px}
+.tab{border:2px solid var(--ink);background:var(--card);padding:8px 14px;cursor:pointer;font-weight:700;font-size:15px;color:var(--ink)}
+.tab[aria-selected=true]{background:var(--ink);color:#fff}
+.tab small{font-weight:500;opacity:.8;margin-left:6px}
+main{display:grid;grid-template-columns:280px 1fr;gap:20px;max-width:1100px;margin:18px auto 60px;padding:0 20px}
+@media(max-width:780px){main{grid-template-columns:1fr}}
+aside{background:var(--card);border:2px solid var(--ink);align-self:start;padding:14px}
+.bar{height:10px;background:#e3e8e0;border:1px solid var(--ink);margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .4s}
+.step{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:9px 6px;cursor:pointer;font-size:15px;color:var(--ink);border-bottom:1px dashed var(--line)}
+.step[aria-current=true]{background:#fff6d1;font-weight:700}
+.step .dot{flex:none;width:18px;height:18px;border:2px solid var(--ink);margin-top:2px;display:grid;place-items:center;font-size:12px;line-height:1}
+.step.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+article{background:var(--card);border:2px solid var(--ink);padding:24px;min-width:0}
+article h2{font-size:1.9rem;margin:0 0 4px;letter-spacing:-.02em}
+article h3{margin:22px 0 6px;font-size:1.1rem}
+.why{color:var(--mute);font-style:italic;margin:0 0 12px}
+pre{background:var(--ink);color:#e8efe6;padding:14px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:#edf0ea;padding:1px 4px}
+pre code{background:none;padding:0}
+.mini{border-left:6px solid var(--gold);background:#fffbe8;padding:10px 16px;margin-top:16px}
+.mini ul{margin:6px 0 0;padding-left:20px}
+.btn{background:var(--green);color:#fff;border:2px solid var(--ink);padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px;margin:14px 8px 0 0}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:focus-visible,.tab:focus-visible,.step:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:14px;margin:12px 0 4px}
+input{width:100%;padding:10px;border:2px solid var(--ink);font:16px Newsreader,serif}
+.err{color:var(--red);font-weight:600;margin-top:10px;min-height:1.4em}
+.setup{max-width:1100px;margin:0 auto 40px;padding:0 20px;font-size:15px;color:var(--mute)}
+#cert{display:none;max-width:900px;margin:0 auto 60px;padding:0 20px}
+.cert{background:#fff;border:10px double var(--ink);padding:44px 30px;text-align:center;position:relative}
+.cert h2{font-size:clamp(1.8rem,5vw,3rem);margin:0;letter-spacing:-.02em}
+.cert .nm{font:italic 600 clamp(2rem,6vw,3.4rem)/1.1 Newsreader,serif;border-bottom:2px solid var(--ink);display:inline-block;padding:6px 24px;margin:18px 0}
+.cert p{margin:6px auto;max-width:56ch}
+.cert .meta{font-size:13px;color:var(--mute);margin-top:22px;word-break:break-all}
+footer.site{border-top:2px solid var(--ink);background:var(--card);text-align:center;padding:18px 20px;font-size:16px}
+footer.site a{color:var(--green);font-weight:700}
+@media print{footer.site{display:none!important}body{background:#fff}header,nav,main,.setup,.noprint,.stripe{display:none!important}#cert{display:block!important;margin:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+  <h1>DevPath</h1>
+  <p>Teach yourself web development with notes, mini-projects and a final project. No sign-up. Your progress stays in this browser, and you earn a certificate when you submit your final project.</p>
+</header>
+<nav id="tabs" role="tablist" aria-label="Learning tracks"></nav>
+<main>
+  <aside><strong id="tname"></strong><div class="bar"><i id="pb"></i></div><div id="steps"></div></aside>
+  <article id="view" aria-live="polite"></article>
+</main>
+<section id="cert"><div class="cert" id="certbox"></div>
+  <div class="noprint"><button class="btn" onclick="window.print()">Print or save as PDF</button><button class="btn alt" onclick="document.getElementById('cert').style.display='none'">Back to course</button></div>
+</section>
+<div class="setup"><strong>Run it:</strong> save as <code>index.html</code>, double-click to open, or drag the folder onto Netlify or Vercel. Progress is saved in your browser only. The certificate is self-issued: it shows what you built and links to your work, so employers can check the repo.</div>
+
+<footer class="site">Developer: <a href="https://sol-ethio-coder.netlify.app" target="_blank" rel="noopener">Sol Ethio Coder</a></footer>
+<script>
+let T={
+frontend:{n:'Frontend',steps:[
+{t:'HTML & CSS foundations',w:'Every page is structure (HTML) plus presentation (CSS). Learn semantic tags, the box model, flexbox and grid.',c:'<section class="card">\n  <h2>Hello</h2>\n</section>\n.card{display:grid;gap:1rem;padding:1rem}',m:['Build a one-page personal profile','Use header, main, footer','Make it responsive with one media query']},
+{t:'JavaScript essentials',w:'Variables, functions, arrays, objects, and array methods (map, filter, reduce) are the core of everything after.',c:'const nums=[1,2,3,4];\nconst even=nums.filter(n=>n%2===0).map(n=>n*n);\nconsole.log(even); // [4,16]',m:['Write a tip calculator function','Filter and sort a list of 10 objects','Log results to the console']},
+{t:'DOM & events',w:'The DOM is the live tree of your page. Select elements, listen for events, update text and classes.',c:'const btn=document.querySelector("#add");\nbtn.addEventListener("click",()=>{\n  list.insertAdjacentHTML("beforeend","<li>New</li>");\n});',m:['To-do app with add, delete, complete','Save tasks to localStorage','Filter by done/not done']},
+{t:'React basics',w:'React builds UIs from components. State (useState) holds changing data and the screen re-renders when it changes. Setup: npm create vite@latest app -- --template react.',c:'function Counter(){\n  const [n,setN]=useState(0);\n  return <button onClick={()=>setN(n+1)}>{n}</button>;\n}',m:['Rebuild the to-do app in React','Split into TaskList and TaskItem','Pass props and lift state up']},
+{t:'Fetching data & deploy',w:'Call public APIs with fetch inside useEffect, handle loading and error states, then deploy with Vercel or Netlify.',c:'useEffect(()=>{\n  fetch("https://api.github.com/users/octocat")\n    .then(r=>r.json()).then(setUser);\n},[]);',m:['Weather or GitHub profile finder','Show loading and error messages','Deploy it live and copy the URL']}],
+final:'A polished multi-section React app that uses a public API, is responsive, and is deployed live.'},
+backend:{n:'Backend',steps:[
+{t:'Node.js & npm',w:'Node runs JavaScript outside the browser. Install from nodejs.org, then npm init -y creates a project. Use modules and the fs/path built-ins.',c:'// app.js\nimport fs from "fs";\nconst data=JSON.parse(fs.readFileSync("data.json","utf8"));\nconsole.log(data.length);',m:['CLI that reads a JSON file and prints stats','Add a package with npm i','Use environment variables']},
+{t:'Express & REST',w:'Express maps HTTP method + URL to a function. REST uses GET, POST, PUT, DELETE for resources. Setup: npm i express.',c:'import express from "express";\nconst app=express(); app.use(express.json());\napp.get("/api/notes",(req,res)=>res.json(notes));\napp.listen(5000);',m:['Notes API with 4 CRUD routes in memory','Test with Thunder Client or curl','Return proper status codes (201, 404)']},
+{t:'MongoDB & Mongoose',w:'MongoDB stores JSON-like documents. Mongoose adds schemas. Use a free MongoDB Atlas cluster and keep the URI in .env.',c:'const Note=mongoose.model("Note",new mongoose.Schema({\n  title:{type:String,required:true},body:String\n},{timestamps:true}));',m:['Move Notes API to MongoDB','Add search by title','Add pagination with limit/skip']},
+{t:'Authentication (JWT)',w:'Hash passwords with bcrypt, never store plain text. On login, sign a JWT; a middleware verifies it on protected routes.',c:'const hash=await bcrypt.hash(pw,10);\nconst token=jwt.sign({id:user._id},process.env.JWT_SECRET,{expiresIn:"7d"});',m:['Register and login endpoints','Protect the notes routes','Each user sees only their notes']},
+{t:'Validation, errors & deploy',w:'Validate input (zod or express-validator), centralise error handling, enable CORS, then deploy on Render or Railway with env vars.',c:'app.use((err,req,res,next)=>{\n  res.status(err.status||500).json({error:err.message});\n});',m:['Add validation to every POST','Write a README with endpoint list','Deploy and test the live URL']}],
+final:'A documented, authenticated REST API with a database, validation, and a live deployed URL.'},
+fullstack:{n:'Full stack',steps:[
+{t:'How the web talks',w:'Browser sends an HTTP request, server replies with data. Learn URLs, methods, status codes, JSON, and use browser DevTools Network tab. Learn Git basics: init, add, commit, push.',c:'git init\ngit add .\ngit commit -m "first commit"\ngit push -u origin main',m:['Inspect 3 real requests in DevTools','Create a GitHub repo and push','Write a short README']},
+{t:'Plan & design',w:'Before code, write user stories, sketch screens, and list your data models and API routes. Small plans prevent big rewrites.',c:'Entity: Habit {name, streak, doneDates[]}\nRoutes: GET/POST /api/habits, PUT /api/habits/:id',m:['Plan a habit tracker','Sketch 3 screens on paper','List models and routes']},
+{t:'Build the API',w:'Create the server from your plan. Build one route at a time and test each before moving on.',c:'app.post("/api/habits",async(req,res)=>{\n  res.status(201).json(await Habit.create(req.body));\n});',m:['Implement all habit routes','Seed 5 sample habits','Test every route']},
+{t:'Build the UI',w:'Connect a frontend to the API. Keep API calls in one file, show loading and error states, and keep forms controlled.',c:'export const api=(p,o)=>fetch(import.meta.env.VITE_API+p,{\n  headers:{"Content-Type":"application/json"},...o}).then(r=>r.json());',m:['List, add, complete, delete habits','Show streak counts','Handle failed requests nicely']},
+{t:'Ship it',w:'Deploy the API (Render) and the frontend (Vercel), set environment variables on both, and fix CORS for the live domain.',c:'app.use(cors({origin:process.env.CLIENT_URL}));',m:['Deploy both parts','Test on your phone','Add screenshots to README']}],
+final:'A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots.'},
+mern:{n:'MERN',steps:[
+{t:'Project setup',w:'MERN = MongoDB, Express, React, Node. Use two folders: server and client. Setup: mkdir app && cd app; npm init -y inside server; npm create vite@latest client -- --template react.',c:'app/\n  server/ (express, mongoose, dotenv, cors)\n  client/ (vite + react)\n# server: npm i express mongoose dotenv cors',m:['Create both folders and run both servers','Add a /api/health route','Fetch it from React']},
+{t:'Models with Mongoose',w:'Design your schemas first. Use references between collections (e.g. Post.author → User) and timestamps.',c:'const postSchema=new Schema({\n  title:String, author:{type:Schema.Types.ObjectId,ref:"User"}\n},{timestamps:true});',m:['User and Post models','Seed data script','Query with populate()']},
+{t:'CRUD API',w:'Controllers keep routes tidy. Add routes, controllers, middleware folders. Always return JSON and meaningful status codes.',c:'router.route("/").get(list).post(auth,create);\nrouter.route("/:id").put(auth,update).delete(auth,remove);',m:['Full CRUD for posts','Pagination and search','Test with Thunder Client']},
+{t:'React client & state',w:'Use React Router for pages, Context or Zustand for shared state, and a small api helper for fetch calls.',c:'<Routes>\n  <Route path="/" element={<Feed/>}/>\n  <Route path="/post/:id" element={<Post/>}/>\n</Routes>',m:['Feed and post detail pages','Create-post form','Loading and error UI']},
+{t:'Auth & deployment',w:'Login stores a JWT (memory or httpOnly cookie). Protect routes on both sides. Deploy server on Render, client on Vercel, database on Atlas.',c:'const ProtectedRoute=({children})=>user?children:<Navigate to="/login"/>;',m:['Register, login, logout flow','Only owners can edit posts','Deploy all three pieces']}],
+final:'A deployed MERN app with authentication, full CRUD, protected routes and a clear README.'}};
+
+const $=s=>document.querySelector(s);
+let st={cur:'frontend',idx:0,done:{},final:{}};
+try{Object.assign(st,JSON.parse(localStorage.getItem('devpath')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('devpath',JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cnt=k=>T[k].steps.filter((_,i)=>st.done[k+i]).length;
+
+function render(){
+  const k=st.cur,tr=T[k],total=tr.steps.length,d=cnt(k);
+  $('#tabs').innerHTML=Object.keys(T).map(x=>`<button class="tab" role="tab" aria-selected="${x==k}" data-k="${x}">${T[x].n}<small>${cnt(x)}/${T[x].steps.length}</small></button>`).join('');
+  $('#tname').textContent=tr.n+' track – '+d+' of '+total+' steps';
+  $('#pb').style.width=(d/total*100)+'%';
+  $('#steps').innerHTML=tr.steps.map((s,i)=>`<button class="step ${st.done[k+i]?'done':''}" data-i="${i}" ${i==st.idx?'aria-current="true"':''}><span class="dot">${st.done[k+i]?'✓':''}</span>${esc(s.t)}</button>`).join('')+
+   `<button class="step" data-i="final" ${st.idx==='final'?'aria-current="true"':''}><span class="dot">★</span>Final project</button>`;
+  st.idx==='final'?renderFinal():renderStep();
+}
+function renderStep(){
+  const k=st.cur,s=T[k].steps[st.idx],i=st.idx,done=st.done[k+i];
+  $('#view').innerHTML=`<h2>${esc(s.t)}</h2><p class="why">Step ${i+1} of ${T[k].steps.length}</p>
+  <h3>Notes</h3><p>${esc(s.w)}</p><pre><code>${esc(s.c)}</code></pre>
+  <div class="mini"><strong>Mini-project</strong><ul>${s.m.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <button class="btn" id="mark">${done?'Marked complete – undo':'Mark step complete'}</button>
+  <button class="btn alt" id="next">${i<T[k].steps.length-1?'Next step':'Go to final project'}</button>`;
+  $('#mark').onclick=()=>{st.done[k+i]=!st.done[k+i];save();render()};
+  $('#next').onclick=()=>{st.idx=i<T[k].steps.length-1?i+1:'final';save();render();scrollTo(0,0)};
+}
+function renderFinal(){
+  const k=st.cur,f=st.final[k]||{},ready=cnt(k)===T[k].steps.length;
+  $('#view').innerHTML=`<h2>Final project</h2><p class="why">${esc(T[k].final)}</p>
+  ${ready?'':`<p class="err">Complete all ${T[k].steps.length} steps first (${cnt(k)} done) to unlock the certificate.</p>`}
+  <label for="nm">Your full name (as it will appear)</label><input id="nm" value="${esc(f.name||'')}" autocomplete="name">
+  <label for="gh">GitHub repository URL</label><input id="gh" placeholder="https://github.com/you/project" value="${esc(f.gh||'')}">
+  <label for="lv">Live deployed URL</label><input id="lv" placeholder="https://your-project.vercel.app" value="${esc(f.lv||'')}">
+  <div class="err" id="err"></div>
+  <button class="btn" id="go">Submit & get certificate</button>`;
+  $('#go').onclick=()=>{
+    const name=$('#nm').value.trim(),gh=$('#gh').value.trim(),lv=$('#lv').value.trim();
+    st.final[k]={name,gh,lv};save();
+    let e='';
+    if(!ready)e='Finish every step first.';
+    else if(name.length<3)e='Enter your full name.';
+    else if(!/^https:\/\/github\.com\/[^\/\s]+\/[^\/\s]+/i.test(gh))e='Enter a GitHub repo link like https://github.com/you/project.';
+    else if(!/^https:\/\/\S+\.\S+/.test(lv))e='Enter your live site link starting with https://.';
+    $('#err').textContent=e;
+    if(!e)cert(k,st.final[k]);
+  };
+}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return (h>>>0).toString(16).toUpperCase().padStart(8,'0')}
+function cert(k,f){
+  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  $('#certbox').innerHTML=`<h3 style="margin:0;letter-spacing:.02em">DevPath</h3><h2>Certificate of Completion</h2><p>This certifies that</p>
+  <div class="nm">${esc(f.name)}</div>
+  <p>completed the self-paced <strong>${esc(T[k].n)}</strong> track, including ${T[k].steps.length} guided steps with mini-projects and a deployed final project.</p>
+  <p class="meta">Issued ${date} · ID DP-${hash(f.name+k+f.gh)}<br>Repository: ${esc(f.gh)}<br>Live: ${esc(f.lv)}<br>Self-issued by the learner on the DevPath platform. Verify by reviewing the linked project.</p>`;
+  $('#cert').style.display='block';$('#cert').scrollIntoView();
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('.tab'),s=e.target.closest('.step');
+  if(t){st.cur=t.dataset.k;st.idx=0;save();render()}
+  if(s){st.idx=s.dataset.i==='final'?'final':+s.dataset.i;save();render()}
+});
+fetch('courses.json').then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j&&Object.keys(j).length)T=j}).catch(()=>{}).finally(()=>{
+  if(!T[st.cur])st.cur=Object.keys(T)[0];
+  if(st.idx!=='final'&&!T[st.cur].steps[st.idx])st.idx=0;
+  render();
+});
+</script>
+</body>
+</html>

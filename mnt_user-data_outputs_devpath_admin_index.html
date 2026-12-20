@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>DevPath admin</title>
+<style>
+:root{--paper:#f4f6f1;--ink:#16233b;--mute:#5b667a;--line:#cfd6cc;--green:#1e7f4f;--gold:#f2b705;--red:#c8312b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+.stripe{height:6px;background:linear-gradient(90deg,var(--green) 33%,var(--gold) 33% 66%,var(--red) 66%)}
+.wrap{max-width:1100px;margin:auto;padding:20px}
+h1{margin:0 0 4px;font-size:1.8rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button{border:2px solid var(--ink);background:#fff;color:var(--ink);padding:8px 14px;font-weight:700;cursor:pointer;font-size:14px}
+button.p{background:var(--green);color:#fff}button.d{color:var(--red);border-color:var(--red)}
+button[aria-selected=true]{background:var(--ink);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:260px 1fr;gap:16px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.box{background:#fff;border:2px solid var(--ink);padding:14px}
+.li{display:block;width:100%;text-align:left;border:0;border-bottom:1px dashed var(--line);font-weight:500}
+.li[aria-current=true]{background:#fff6d1;font-weight:700}
+label{display:block;font-weight:700;font-size:13px;margin:12px 0 4px}
+input,textarea{width:100%;padding:8px;border:2px solid var(--ink);font:15px system-ui,sans-serif}
+textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.msg{min-height:1.5em;font-weight:600;margin-top:8px}.bad{color:var(--red)}.ok{color:var(--green)}
+.note{color:var(--mute);font-size:14px}
+#gate{max-width:420px;margin:60px auto}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+<div id="gate" class="box" hidden>
+  <h1>DevPath admin</h1>
+  <p class="note" id="gnote"></p>
+  <label for="pw">Passcode</label><input id="pw" type="password" autocomplete="current-password">
+  <div class="msg bad" id="gmsg"></div>
+  <button class="p" id="gbtn">Continue</button>
+</div>
+<div id="app" hidden>
+  <h1>Course manager</h1>
+  <p class="note">Edit tracks, steps and final projects. Changes are saved as a draft in this browser. Download <code>courses.json</code>, replace the file in your project and redeploy to publish.</p>
+  <div class="row" id="tabs" role="tablist"></div>
+  <div class="row">
+    <button id="addtrack">Add track</button><button id="deltrack" class="d">Delete track</button>
+    <button id="dl" class="p">Download courses.json</button>
+    <button id="imp">Import JSON</button><input type="file" id="file" accept=".json" hidden>
+    <button id="reset" class="d">Discard draft</button><button id="lock">Lock</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="grid">
+    <div class="box"><label for="tn" style="margin-top:0">Track name</label><input id="tn">
+      <div id="steps" style="margin-top:12px"></div>
+      <button id="addstep" style="margin-top:10px">Add step</button></div>
+    <div class="box" id="ed"></div>
+  </div>
+</div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let D={},k='',si=0;
+
+/* Passcode gate: a privacy convenience only. Anyone can bypass client-side code.
+   It is safe because this page can't change the live site: you must download and redeploy. */
+function gate(){
+  const h=lsGet('dp_admin_hash');
+  if(sessionStorage.getItem('dp_ok')==='1'&&h)return start();
+  $('#gate').hidden=false;$('#app').hidden=true;
+  $('#gnote').textContent=h?'Enter your admin passcode.':'First visit on this browser: create a passcode (8+ characters).';
+  $('#gbtn').onclick=async()=>{
+    const v=$('#pw').value;
+    if(!h){if(v.length<8){$('#gmsg').textContent='Use at least 8 characters.';return}lsSet('dp_admin_hash',await sha(v))}
+    else if(await sha(v)!==h){$('#gmsg').textContent='Wrong passcode.';return}
+    sessionStorage.setItem('dp_ok','1');location.reload();
+  };
+  $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#gbtn').click()};
+}
+async function start(){
+  $('#gate').hidden=true;$('#app').hidden=false;
+  const draft=lsGet('dp_draft');
+  if(draft){try{D=JSON.parse(draft)}catch(e){}}
+  if(!Object.keys(D).length){
+    try{D=await (await fetch('/courses.json')).json()}
+    catch(e){say('Could not load courses.json. Use Import JSON to open your file.',1)}
+  }
+  k=Object.keys(D)[0]||'';draw();
+}
+const say=(t,bad)=>{$('#msg').textContent=t;$('#msg').className='msg '+(bad?'bad':'ok')};
+const save=()=>lsSet('dp_draft',JSON.stringify(D));
+
+function draw(){
+  $('#tabs').innerHTML='';
+  Object.keys(D).forEach(x=>{const b=document.createElement('button');b.textContent=D[x].n;b.setAttribute('role','tab');b.setAttribute('aria-selected',x===k);b.onclick=()=>{k=x;si=0;draw()};$('#tabs').append(b)});
+  const T=D[k];
+  if(!T){$('#ed').textContent='No tracks yet. Add one.';$('#steps').innerHTML='';return}
+  $('#tn').value=T.n;$('#tn').oninput=e=>{T.n=e.target.value;save();$('#tabs').children[Object.keys(D).indexOf(k)].textContent=T.n||'(unnamed)'};
+  $('#steps').innerHTML='';
+  T.steps.forEach((s,i)=>{const b=document.createElement('button');b.className='li';b.textContent=(i+1)+'. '+(s.t||'(untitled)');if(i===si)b.setAttribute('aria-current','true');b.onclick=()=>{si=i;draw()};$('#steps').append(b)});
+  const f=document.createElement('button');f.className='li';f.textContent='★ Final project brief';if(si==='final')f.setAttribute('aria-current','true');f.onclick=()=>{si='final';draw()};$('#steps').append(f);
+  si==='final'?finalEd(T):stepEd(T);
+}
+function bind(id,get,set){const el=$('#'+id);el.value=get();el.oninput=()=>{set(el.value);save()}}
+function stepEd(T){
+  if(si>=T.steps.length)si=Math.max(0,T.steps.length-1);
+  const s=T.steps[si];
+  if(!s){$('#ed').textContent='No steps yet. Add one.';return}
+  $('#ed').innerHTML=`<label for="st" style="margin-top:0">Step title</label><input id="st">
+  <label for="sw">Notes</label><textarea id="sw"></textarea>
+  <label for="sc">Code snippet</label><textarea id="sc"></textarea>
+  <label for="sm">Mini-project tasks (one per line)</label><textarea id="sm"></textarea>
+  <div class="row"><button id="up">Move up</button><button id="dn">Move down</button><button id="ds" class="d">Delete step</button></div>`;
+  bind('st',()=>s.t,v=>s.t=v);bind('sw',()=>s.w,v=>s.w=v);bind('sc',()=>s.c,v=>s.c=v);
+  bind('sm',()=>s.m.join('\n'),v=>s.m=v.split('\n').map(x=>x.trim()).filter(Boolean));
+  const mv=d=>{const j=si+d;if(j<0||j>=T.steps.length)return;[T.steps[si],T.steps[j]]=[T.steps[j],T.steps[si]];si=j;save();draw()};
+  $('#up').onclick=()=>mv(-1);$('#dn').onclick=()=>mv(1);
+  $('#ds').onclick=()=>{if(confirm('Delete this step?')){T.steps.splice(si,1);save();draw()}};
+}
+function finalEd(T){
+  $('#ed').innerHTML='<label for="fb" style="margin-top:0">Final project brief shown to learners</label><textarea id="fb"></textarea>';
+  bind('fb',()=>T.final||'',v=>T.final=v);
+}
+$('#addstep').onclick=()=>{const T=D[k];if(!T)return;T.steps.push({t:'New step',w:'',c:'',m:[]});si=T.steps.length-1;save();draw()};
+$('#addtrack').onclick=()=>{const n=prompt('Track name?');if(!n)return;let key=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'track';while(D[key])key+='-2';D[key]={n,steps:[{t:'Step 1',w:'',c:'',m:[]}],final:''};k=key;si=0;save();draw()};
+$('#deltrack').onclick=()=>{if(k&&confirm('Delete the whole track "'+D[k].n+'"?')){delete D[k];k=Object.keys(D)[0]||'';si=0;save();draw()}};
+$('#dl').onclick=()=>{
+  for(const x in D){const T=D[x];
+    if(!T.n.trim())return say('Every track needs a name.',1);
+    if(!T.steps.length)return say('Track "'+T.n+'" needs at least one step.',1);
+    if(T.steps.some(s=>!s.t.trim()))return say('Every step in "'+T.n+'" needs a title.',1);
+    if(!(T.final||'').trim())return say('Track "'+T.n+'" needs a final project brief.',1);}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:'application/json'}));a.download='courses.json';a.click();
+  say('Downloaded. Replace courses.json in your project and redeploy.');
+};
+$('#imp').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());
+  if(!Object.values(j).every(t=>t&&t.n&&Array.isArray(t.steps)))throw 0;D=j;k=Object.keys(D)[0]||'';si=0;save();draw();say('Imported.')}catch(x){say('That file is not a valid courses.json.',1)}};
+$('#reset').onclick=async()=>{if(!confirm('Discard your draft and reload the published courses?'))return;try{localStorage.removeItem('dp_draft')}catch(e){}D={};start()};
+$('#lock').onclick=()=>{sessionStorage.removeItem('dp_ok');location.reload()};
+gate();
+</script>
+</body>
+</html>
