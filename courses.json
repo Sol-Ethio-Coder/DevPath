@@ -4,56 +4,81 @@
   "steps": [
    {
     "t": "HTML & CSS foundations",
-    "w": "Every page is structure (HTML) plus presentation (CSS). Learn semantic tags, the box model, flexbox and grid.",
-    "c": "<section class=\"card\">\n  <h2>Hello</h2>\n</section>\n.card{display:grid;gap:1rem;padding:1rem}",
+    "c": "",
+    "w": "HTML gives a page its structure and CSS gives it its look. By the end of this step you can build a clean, responsive page from scratch without a template.\n\n## What you will learn\n\n- Semantic HTML: header, nav, main, section, article, footer\n- The box model: content, padding, border, margin\n- Flexbox for rows and Grid for page layouts\n- Responsive design with relative units and media queries\n\n## 1. A semantic page skeleton\n\nSemantic tags tell browsers, search engines and screen readers what each part of the page means. Prefer them over piles of div elements.\n\n```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>My profile</title>\n  <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n  <header><h1>Abebe Kebede</h1>\n    <nav><a href=\"#work\">Work</a> <a href=\"#contact\">Contact</a></nav>\n  </header>\n  <main>\n    <section id=\"work\"><h2>Projects</h2></section>\n  </main>\n  <footer>Built in Addis Ababa</footer>\n</body>\n</html>\n```\n\nUse one h1 per page and keep headings in order: h2 under h1, h3 under h2. Every image needs an `alt` attribute that describes it.\n\n## 2. The box model\n\nEvery element is a box made of content, padding, border and margin. Put this reset at the top of every stylesheet so widths behave:\n\n```css\n*, *::before, *::after { box-sizing: border-box; }\nbody { margin: 0; font: 1rem/1.6 system-ui, sans-serif; }\n```\n\nWith `border-box`, a 300px wide card stays 300px even after you add padding and a border.\n\n## 3. Flexbox: layout in one direction\n\nUse flexbox for navbars, button rows and centring things.\n\n```css\nnav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }\n```\n\n`justify-content` works along the main axis and `align-items` works across it. `gap` adds space between children without margin hacks.\n\n## 4. Grid: layout in two directions\n\nUse grid for card lists and whole-page layouts.\n\n```css\n.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }\n```\n\nThis single rule gives a responsive card grid that needs no media query.\n\n## 5. Units and responsive design\n\n- `rem` for font sizes and spacing, `%` and `fr` for layout, `px` for borders only\n- Design mobile first: write base styles for phones, then widen with `@media (min-width: 768px) { ... }`\n- Test every page at 360px, 768px and 1280px wide using the DevTools device toolbar\n\n```css\n.hero { padding: 2rem 1rem; }\n@media (min-width: 768px) { .hero { padding: 5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; } }\n```\n\n## Common mistakes\n\n- Forgetting the viewport meta tag, so phones show a tiny zoomed-out page\n- Using a div as a button; use `button` for actions and `a` for navigation\n- Fixed pixel widths that overflow small screens\n- Low-contrast text; aim for dark text on light backgrounds or the reverse\n\n## How to practise\n\nOpen DevTools with F12, select an element and edit its CSS live. Break things on purpose and watch what changes. Spend at least one hour per day typing code yourself rather than only reading.\n\n## Resources\n\n- MDN Learn web development (developer.mozilla.org/en-US/docs/Learn)\n- web.dev/learn/css\n- Flexbox Froggy (flexboxfroggy.com) and Grid Garden (cssgridgarden.com)",
     "m": [
-     "Build a one-page personal profile",
-     "Use header, main, footer",
-     "Make it responsive with one media query"
+     "Create a folder `profile-page` with index.html and style.css and open it with the Live Server extension in VS Code",
+     "Build a header with your name and a nav of 3 links that jump to sections on the same page",
+     "Add About, Skills and Projects sections using semantic tags only",
+     "Lay out your 3 skills or projects as a responsive card grid with CSS Grid",
+     "Style it mobile first, then add one media query at 768px that changes the layout",
+     "Check it at 360px, 768px and 1280px and fix any horizontal scrolling",
+     "Run Lighthouse in Chrome DevTools and reach 90+ in Accessibility"
     ]
    },
    {
     "t": "JavaScript essentials",
-    "w": "Variables, functions, arrays, objects, and array methods (map, filter, reduce) are the core of everything after.",
-    "c": "const nums=[1,2,3,4];\nconst even=nums.filter(n=>n%2===0).map(n=>n*n);\nconsole.log(even); // [4,16]",
+    "c": "",
+    "w": "JavaScript makes pages interactive and later powers your servers too. Everything in React and Node builds on these fundamentals, so take your time here.\n\n## What you will learn\n\n- Variables, data types and operators\n- Functions, including arrow functions\n- Arrays, objects and the array methods you will use daily\n- Conditions, loops and basic error handling\n\n## 1. Variables and types\n\nUse `const` by default and `let` only when a value must change. Avoid `var`.\n\n```js\nconst name = \"Sol\";          // string\nlet score = 0;               // number\nconst isOnline = true;       // boolean\nconst skills = [\"html\", \"css\"]; // array\nconst user = { name, age: 24 }; // object\nscore += 10;\nconsole.log(`${name} has ${score} points`);\n```\n\nAlways compare with `===` instead of `==`, because `===` does not convert types behind your back.\n\n## 2. Functions\n\nA function takes input, does work and returns output. Keep each function focused on one job.\n\n```js\nfunction add(a, b) { return a + b; }\nconst tip = (bill, pct = 10) => bill * pct / 100;   // arrow function with default\nconsole.log(add(2, 3), tip(200, 15));\n```\n\n## 3. Arrays and the methods that matter\n\nThese four methods replace most loops:\n\n```js\nconst prices = [120, 45, 300, 80];\nconst withTax = prices.map(p => p * 1.15);        // transform each item\nconst cheap   = prices.filter(p => p < 100);      // keep matching items\nconst total   = prices.reduce((sum, p) => sum + p, 0); // combine into one value\nconst found   = prices.find(p => p > 200);        // first match\n```\n\n`map`, `filter` and `find` do not change the original array; they return new values.\n\n## 4. Objects, destructuring and spread\n\n```js\nconst student = { name: \"Hana\", grade: 11, subjects: [\"Math\", \"ICT\"] };\nconst { name, grade } = student;                 // destructuring\nconst updated = { ...student, grade: 12 };       // copy with one change\nconst [first, ...rest] = student.subjects;\n```\n\nCopying with spread instead of changing objects directly is the habit that makes React state updates work later.\n\n## 5. Conditions, loops and errors\n\n```js\nfor (const s of [\"Math\", \"ICT\"]) {\n  if (s === \"ICT\") console.log(\"Code time\"); else console.log(\"Practice\");\n}\ntry { JSON.parse(\"not json\"); } catch (err) { console.log(\"Bad JSON:\", err.message); }\n```\n\n## Common mistakes\n\n- Using `==` and getting surprising results such as `\"5\" == 5`\n- Forgetting `return` inside a function or an arrow function with braces\n- Changing an array while looping over it\n- Ignoring errors in the console; read them from the top, they usually name the line\n\n## How to practise\n\nSolve one small problem per day on javascript.info tasks or Exercism's JavaScript track. Explain each solution out loud as if teaching a classmate.\n\n## Resources\n\n- javascript.info (the best free JS course)\n- MDN JavaScript Guide\n- exercism.org/tracks/javascript",
     "m": [
-     "Write a tip calculator function",
-     "Filter and sort a list of 10 objects",
-     "Log results to the console"
+     "Create a `practice.js` file and run it with `node practice.js`",
+     "Write a tip calculator function that takes a bill and a percentage and returns the total",
+     "Make an array of 10 student objects with name, grade and score",
+     "Use `filter` to list students who scored above 70 and `map` to list only their names",
+     "Use `reduce` to compute the class average score",
+     "Write a function that returns the highest and lowest scorer using destructuring",
+     "Add a try/catch around JSON.parse and print a friendly error message",
+     "Push the file to a new GitHub repo called `js-practice`"
     ]
    },
    {
     "t": "DOM & events",
-    "w": "The DOM is the live tree of your page. Select elements, listen for events, update text and classes.",
-    "c": "const btn=document.querySelector(\"#add\");\nbtn.addEventListener(\"click\",()=>{\n  list.insertAdjacentHTML(\"beforeend\",\"<li>New</li>\");\n});",
+    "c": "",
+    "w": "The DOM is the live tree of your page that JavaScript can read and change. In this step you turn a static page into an app that responds to clicks, typing and form input.\n\n## What you will learn\n\n- Selecting and changing elements\n- Handling events, including event delegation\n- Working with forms\n- Saving data with localStorage\n\n## 1. Selecting and changing elements\n\n```js\nconst title = document.querySelector(\"#title\");\ntitle.textContent = \"Hello DOM\";\ntitle.classList.add(\"active\");\nconst items = document.querySelectorAll(\".item\");   // list of all matches\n```\n\nPrefer `textContent` over `innerHTML` when inserting user text, because `innerHTML` can run malicious HTML.\n\n## 2. Events\n\nAn event listener runs your function when something happens.\n\n```js\nconst btn = document.querySelector(\"#add\");\nbtn.addEventListener(\"click\", () => {\n  const li = document.createElement(\"li\");\n  li.textContent = input.value;\n  list.append(li);\n  input.value = \"\";\n});\n```\n\n## 3. Event delegation\n\nInstead of adding a listener to every list item, add one to the parent and check what was clicked. This also works for items added later.\n\n```js\nlist.addEventListener(\"click\", e => {\n  if (e.target.matches(\"button.del\")) e.target.closest(\"li\").remove();\n});\n```\n\n## 4. Forms\n\n```js\nform.addEventListener(\"submit\", e => {\n  e.preventDefault();                 // stop the page reload\n  const text = new FormData(form).get(\"task\").trim();\n  if (!text) return showError(\"Write something first\");\n  addTask(text);\n});\n```\n\nAlways validate input in JavaScript and show clear messages next to the field.\n\n## 5. Saving data in localStorage\n\n```js\nconst save = () => localStorage.setItem(\"tasks\", JSON.stringify(tasks));\nconst load = () => JSON.parse(localStorage.getItem(\"tasks\") || \"[]\");\nlet tasks = load();\n```\n\nlocalStorage stores only strings, so convert with `JSON.stringify` and `JSON.parse`. It lives in one browser, so never store passwords or secrets in it.\n\n## 6. Keep state and screen in sync\n\nA clean pattern: keep your data in an array, then write one `render()` function that rebuilds the list from that array. After any change, update the array, call `save()` and call `render()`.\n\n## Common mistakes\n\n- Running the script before the elements exist; put the script tag at the end of body or use `defer`\n- Forgetting `e.preventDefault()` on forms\n- Saving objects to localStorage without `JSON.stringify`\n- Using `innerHTML` with text the user typed\n\n## Resources\n\n- javascript.info/document (the DOM chapters)\n- MDN: Introduction to events",
     "m": [
-     "To-do app with add, delete, complete",
-     "Save tasks to localStorage",
-     "Filter by done/not done"
+     "Build a To-do app with an input, an Add button and a list",
+     "Let users complete a task by clicking it, with a line-through style",
+     "Add a delete button on each task using event delegation",
+     "Prevent empty tasks and show an error message under the input",
+     "Keep tasks in an array and write a single `render()` function",
+     "Save tasks to localStorage so they survive a page refresh",
+     "Add All / Active / Done filter buttons",
+     "Show a counter such as \"3 tasks left\"",
+     "Deploy it to Vercel or Netlify and share the link"
     ]
    },
    {
     "t": "React basics",
-    "w": "React builds UIs from components. State (useState) holds changing data and the screen re-renders when it changes. Setup: npm create vite@latest app -- --template react.",
-    "c": "function Counter(){\n  const [n,setN]=useState(0);\n  return <button onClick={()=>setN(n+1)}>{n}</button>;\n}",
+    "c": "",
+    "w": "React lets you build a UI from small reusable components. When your data changes, React updates the screen for you, so you stop manually editing the DOM.\n\n## What you will learn\n\n- Creating a project with Vite\n- Components, props and JSX\n- State with `useState`\n- Rendering lists and handling forms\n\n## 1. Setup\n\nYou need Node.js (nodejs.org, LTS version). Then run:\n\n```bash\nnpm create vite@latest todo-react -- --template react\ncd todo-react\nnpm install\nnpm run dev\n```\n\nOpen the local address shown in the terminal. Your code lives in `src/`; start by editing `src/App.jsx`.\n\n## 2. Components and JSX\n\nA component is a function that returns JSX. Names start with a capital letter.\n\n```jsx\nfunction Greeting({ name }) {\n  return <h2>Hello, {name}!</h2>;\n}\nexport default function App() {\n  return <main><Greeting name=\"Sol\" /></main>;\n}\n```\n\nValues passed in like `name` are called props. Props are read-only.\n\n## 3. State\n\nState is data that changes over time. When you call the setter, React re-renders.\n\n```jsx\nimport { useState } from \"react\";\nfunction Counter() {\n  const [n, setN] = useState(0);\n  return <button onClick={() => setN(n + 1)}>Clicked {n} times</button>;\n}\n```\n\nNever change state directly. Make a new value instead:\n\n```jsx\nsetTasks([...tasks, newTask]);                       // add\nsetTasks(tasks.filter(t => t.id !== id));            // remove\nsetTasks(tasks.map(t => t.id === id ? { ...t, done: !t.done } : t)); // update\n```\n\n## 4. Lists and keys\n\n```jsx\n<ul>\n  {tasks.map(t => <li key={t.id}>{t.text}</li>)}\n</ul>\n```\n\nEach item needs a unique, stable `key`. Use an id, not the array index.\n\n## 5. Controlled forms\n\n```jsx\nconst [text, setText] = useState(\"\");\n<form onSubmit={e => { e.preventDefault(); add(text); setText(\"\"); }}>\n  <input value={text} onChange={e => setText(e.target.value)} />\n  <button>Add</button>\n</form>\n```\n\n## 6. Lifting state up\n\nWhen two components need the same data, keep the state in their closest common parent and pass it down as props, along with functions such as `onToggle`.\n\n## Common mistakes\n\n- Changing state directly, such as `tasks.push(x)`, which does not re-render\n- Missing `key` props, which causes warnings and odd behaviour\n- Forgetting that components must start with a capital letter\n- Putting everything in `App.jsx`; split into small components early\n\n## Resources\n\n- react.dev/learn (the official, excellent tutorial)\n- vite.dev/guide",
     "m": [
-     "Rebuild the to-do app in React",
-     "Split into TaskList and TaskItem",
-     "Pass props and lift state up"
+     "Create the Vite app and delete the starter code so `App.jsx` is clean",
+     "Rebuild your to-do app: `App`, `TaskForm`, `TaskList` and `TaskItem` components",
+     "Hold the tasks array in `App` and pass handlers down as props",
+     "Add complete and delete using `map` and `filter`",
+     "Add a controlled input with validation",
+     "Save tasks to localStorage using `useEffect`",
+     "Add a filter bar and a remaining-tasks counter component",
+     "Push to GitHub and deploy to Vercel"
     ]
    },
    {
-    "t": "Fetching data & deploy",
-    "w": "Call public APIs with fetch inside useEffect, handle loading and error states, then deploy with Vercel or Netlify.",
-    "c": "useEffect(()=>{\n  fetch(\"https://api.github.com/users/octocat\")\n    .then(r=>r.json()).then(setUser);\n},[]);",
+    "t": "Fetching data & deployment",
+    "c": "",
+    "w": "Real apps load data from servers. In this step you fetch data from a public API, handle waiting and failure properly, and put your project live.\n\n## What you will learn\n\n- Promises and `async/await`\n- Fetching JSON with loading and error states\n- `useEffect` for loading data\n- Git, GitHub and deploying with Vercel\n\n## 1. async/await and fetch\n\n```js\nasync function getUser(name) {\n  const res = await fetch(`https://api.github.com/users/${name}`);\n  if (!res.ok) throw new Error(\"User not found\");\n  return res.json();\n}\n```\n\n`fetch` does not throw on a 404, so always check `res.ok`.\n\n## 2. The three states of every request\n\nEvery screen that loads data must handle loading, error and success.\n\n```jsx\nfunction Profile({ name }) {\n  const [user, setUser] = useState(null);\n  const [error, setError] = useState(\"\");\n  const [loading, setLoading] = useState(true);\n\n  useEffect(() => {\n    setLoading(true); setError(\"\");\n    getUser(name).then(setUser).catch(e => setError(e.message)).finally(() => setLoading(false));\n  }, [name]);\n\n  if (loading) return <p>Loading...</p>;\n  if (error) return <p role=\"alert\">{error}</p>;\n  return <h2>{user.name} has {user.public_repos} repos</h2>;\n}\n```\n\nThe array at the end, `[name]`, tells React to run the effect again only when `name` changes.\n\n## 3. Search and debounce\n\nDo not fetch on every keystroke. Fetch when the form is submitted, or wait about 400 ms after typing stops.\n\n## 4. Environment variables\n\nVite exposes variables that start with `VITE_`. Put them in a `.env` file and add `.env` to `.gitignore`.\n\n```bash\nVITE_API_URL=https://api.example.com\n```\n\n```js\nconst url = import.meta.env.VITE_API_URL;\n```\n\nNever put secret keys in frontend code; anyone can read them in the browser.\n\n## 5. Git and GitHub\n\n```bash\ngit init\ngit add .\ngit commit -m \"Add GitHub profile finder\"\ngit branch -M main\ngit remote add origin https://github.com/YOUR-NAME/profile-finder.git\ngit push -u origin main\n```\n\nCommit small and often, with messages that say what changed.\n\n## 6. Deploy on Vercel\n\nGo to vercel.com, choose Continue with GitHub, import the repo and click Deploy. Vite is detected automatically. Every `git push` redeploys your site. Add a README with a screenshot, a short description and the live link.\n\n## Common mistakes\n\n- Not handling errors, so the app shows a blank screen when the API fails\n- Forgetting the dependency array in `useEffect`, causing endless requests\n- Committing `.env` files or `node_modules`\n- Not testing the live URL after deploying\n\n## Resources\n\n- javascript.info/async\n- react.dev/learn/synchronizing-with-effects\n- docs.github.com/en/get-started",
     "m": [
-     "Weather or GitHub profile finder",
-     "Show loading and error messages",
-     "Deploy it live and copy the URL"
+     "Create a new Vite React app called `profile-finder`",
+     "Build a search form that takes a GitHub username",
+     "Fetch the profile and show avatar, name, bio, followers and public repos",
+     "Show a loading message and a friendly error for unknown usernames",
+     "Fetch and list the 5 most recently updated repos with links",
+     "Make it responsive and accessible: labels on inputs, alt text on the avatar",
+     "Write a README with a description, screenshot and setup steps",
+     "Push to GitHub and deploy on Vercel, then copy the live URL for your final project"
     ]
    }
   ],
-  "final": "A polished multi-section React app that uses a public API, is responsive, and is deployed live."
+  "final": "Build and deploy a polished multi-page React portfolio or dashboard that uses a public API, loading and error states, responsive layout, accessible forms and a README with screenshots."
  },
  "backend": {
   "n": "Backend",
@@ -222,5 +247,266 @@
    }
   ],
   "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README."
+ },
+ "ai": {
+  "n": "AI Essentials",
+  "steps": [
+   {
+    "t": "What is AI?",
+    "w": "Artificial intelligence is software that performs tasks that normally need human judgment, such as recognising images, understanding language or recommending videos. Machine learning (ML) is the part of AI where a program learns patterns from data instead of following hand-written rules.\n\n## Three ways machines learn\n\n- **Supervised learning:** learn from labelled examples, such as emails marked spam or not spam\n- **Unsupervised learning:** find structure in unlabelled data, such as grouping similar customers\n- **Reinforcement learning:** learn by trial and reward, such as a game-playing agent\n\n## Rules versus learning\n\n```python\n# Rule-based: you write the logic\ndef is_spam(text):\n    return \"free money\" in text.lower()\n# ML: you give examples and the model finds the pattern itself\n```\n\nRules break when messages change; a model trained on thousands of examples can generalise.\n\n## AI around you\n\nPhone face unlock, Google Maps traffic, Netflix suggestions, voice assistants and chatbots all use ML.\n\n## Common mistakes\n\n- Thinking AI \"understands\" like a person; models find statistical patterns\n- Believing more data always fixes everything; quality matters as much as quantity",
+    "c": "",
+    "m": [
+     "Write down 5 AI tools you used this week and decide which type of learning each probably uses",
+     "Open teachablemachine.withgoogle.com and train an image classifier with your webcam",
+     "Test it with tricky inputs and note when it fails",
+     "Write 5 sentences explaining the difference between rules and learning"
+    ]
+   },
+   {
+    "t": "How models learn",
+    "w": "Training means showing a model many examples and adjusting it to reduce its mistakes. A good ML project follows a clear pipeline.\n\n## The pipeline\n\n- Collect and clean data\n- Split it into **training data** (to learn) and **test data** (to check honestly)\n- Train a model\n- Evaluate it with a metric\n- Improve and repeat\n\n## Overfitting\n\nA model that memorises the training data but fails on new data is overfitting. This is why you always keep test data the model has never seen.\n\n## Measuring performance\n\n```python\ncorrect = 90\ntotal = 100\naccuracy = correct / total   # 0.9\n```\n\nAccuracy can mislead. If only 1% of transactions are fraud, a model that always says \"not fraud\" is 99% accurate and useless. Look at **precision** (of the cases flagged, how many were right) and **recall** (of the real cases, how many were found).\n\n## Bias in data\n\nA model learns whatever is in its data, including unfair patterns. If the training data is missing groups of people, the model performs worse for them.\n\n## Common mistakes\n\n- Testing on the same data you trained on\n- Judging a model by accuracy alone",
+    "c": "",
+    "m": [
+     "Sketch the 5-step pipeline for predicting house prices",
+     "Explain overfitting to a friend using a student who memorises past exam answers",
+     "Compute accuracy, precision and recall by hand for 40 true positives, 10 false positives and 20 false negatives",
+     "List 3 ways a face recognition dataset could be biased"
+    ]
+   },
+   {
+    "t": "Neural networks and deep learning",
+    "w": "A neural network is layers of simple units (neurons). Each neuron multiplies its inputs by weights, adds them up and passes the result through an activation function. Training adjusts the weights with an algorithm called backpropagation so the output error gets smaller.\n\n## One neuron in code\n\n```python\ndef neuron(inputs, weights, bias):\n    total = sum(i * w for i, w in zip(inputs, weights)) + bias\n    return max(0, total)   # ReLU activation\n\nprint(neuron([1.0, 2.0], [0.5, -0.2], 0.1))  # 0.2\n```\n\n## Types of networks\n\n- **CNNs** for images\n- **Transformers** for text, code and now images and audio; they power modern chatbots\n- **Deep learning** simply means networks with many layers, which need lots of data and computing power\n\n## Where to practise\n\nGoogle Colab (colab.research.google.com) gives you a free notebook with no setup, and Kaggle Learn has short free courses.\n\n## Common mistakes\n\n- Treating a neural network as magic; it is arithmetic repeated at huge scale\n- Training big models on tiny datasets",
+    "c": "",
+    "m": [
+     "Run the neuron function in Python with 3 different inputs and explain the output",
+     "Open Google Colab and run a 5-line \"Hello AI\" notebook",
+     "Complete the Kaggle \"Intro to Machine Learning\" first lesson",
+     "Draw a network with 2 inputs, 3 hidden neurons and 1 output"
+    ]
+   },
+   {
+    "t": "Using AI responsibly",
+    "w": "AI tools are powerful and can also be wrong, biased or misused. Responsible users check, protect and disclose.\n\n## Key risks\n\n- **Hallucination:** a model can state false things confidently, so verify important facts\n- **Bias:** outputs can reflect unfair patterns in the training data\n- **Privacy:** never paste passwords, ID numbers or private data into AI tools\n- **Over-trust:** AI suggestions need human review, especially for health, money and legal decisions\n- **Copyright and honesty:** say when AI helped, and follow your school or employer rules\n\n## A simple checklist before you trust an answer\n\n- Can I verify this from a reliable source?\n- Would a mistake here cause harm?\n- Did I share anything private?\n- Do I understand it well enough to explain it myself?\n\n## Good habits for learners\n\nUse AI to explain, quiz and give feedback, then write and code things yourself. If you copy answers without understanding them, you will not build skills.\n\n## Common mistakes\n\n- Pasting AI output into an assignment or product without checking it\n- Assuming a confident tone means a correct answer",
+    "c": "",
+    "m": [
+     "Ask an AI tool 5 factual questions you know the answers to and score its accuracy",
+     "Write a one-page personal AI use policy for your studies",
+     "Find and fix one error in an AI-written explanation",
+     "Final: write a 300-word summary of what you learned"
+    ]
+   }
+  ],
+  "final": "Write and publish a 1-page article or README explaining one real AI application: how it learns, its risks and your own tested example, with a GitHub repo and a live page."
+ },
+ "python": {
+  "n": "Python",
+  "steps": [
+   {
+    "t": "Python basics",
+    "w": "Python is a beginner-friendly language used for automation, web backends, data science and AI. Install it from python.org (tick \"Add Python to PATH\"), then check with `python --version`.\n\n## Variables and types\n\n```python\nname = \"Sol\"\nage = 24\nprice = 19.99\nis_student = True\nprint(f\"{name} is {age} years old\")\n```\n\nPython figures out types for you. Indentation (4 spaces) defines blocks, so it is part of the syntax.\n\n## Input and conditions\n\n```python\nscore = int(input(\"Score: \"))\nif score >= 70:\n    print(\"Pass\")\nelif score >= 50:\n    print(\"Borderline\")\nelse:\n    print(\"Retry\")\n```\n\n`input()` always returns text, so convert with `int()` or `float()`.\n\n## Operators\n\n`+ - * /` work as usual; `//` is whole-number division, `%` is the remainder and `**` is power. Use `==` to compare and `=` to assign.\n\n## Common mistakes\n\n- Mixing tabs and spaces\n- Forgetting the colon after `if`, `for` and `def`\n- Adding text and a number without converting",
+    "c": "",
+    "m": [
+     "Install Python and run `print(\"Hello, Ethiopia\")` in a file called hello.py",
+     "Write a BMI calculator that reads weight and height",
+     "Write a grade program that prints A, B, C or F from a score",
+     "Build a simple tip splitter for a group bill"
+    ]
+   },
+   {
+    "t": "Lists, dictionaries and loops",
+    "w": "Collections let you work with many values at once.\n\n## Lists and loops\n\n```python\nscores = [72, 85, 90, 64]\nscores.append(77)\nfor s in scores:\n    print(s)\nprint(sum(scores) / len(scores))\n```\n\n## Dictionaries\n\nA dictionary stores key-value pairs.\n\n```python\nstudent = {\"name\": \"Hana\", \"grade\": 11}\nstudent[\"school\"] = \"Addis Academy\"\nfor key, value in student.items():\n    print(key, value)\n```\n\n## Comprehensions\n\nA short way to build a list.\n\n```python\nsquares = [n * n for n in range(1, 6)]        # [1, 4, 9, 16, 25]\npassed = [s for s in scores if s >= 70]\n```\n\n## While loops and range\n\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\n```\n\n## Common mistakes\n\n- Changing a list while looping over it\n- Forgetting that indexes start at 0\n- Using a key that does not exist; use `student.get(\"age\")` to be safe",
+    "c": "",
+    "m": [
+     "Make a list of 10 numbers and print the largest, smallest and average",
+     "Store 5 students as dictionaries and print those above 70",
+     "Use a comprehension to build a list of even numbers from 1 to 50",
+     "Build a word counter that counts how often each word appears in a sentence"
+    ]
+   },
+   {
+    "t": "Functions, files and errors",
+    "w": "Functions let you reuse code. Files let your program remember things.\n\n## Functions\n\n```python\ndef average(numbers):\n    \"\"\"Return the mean of a list.\"\"\"\n    return sum(numbers) / len(numbers)\n\nprint(average([70, 80, 90]))\n```\n\n## Reading and writing files\n\n```python\nwith open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Learn Python\\n\")\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    print(f.read())\n```\n\n`with` closes the file for you, even if an error happens.\n\n## Handling errors\n\n```python\ntry:\n    n = int(input(\"Number: \"))\nexcept ValueError:\n    print(\"Please type digits only\")\n```\n\n## Modules and pip\n\n```bash\npython -m venv .venv\npip install requests\n```\n\nUse a virtual environment (`.venv`) for each project so packages do not clash.\n\n## Common mistakes\n\n- Forgetting `return` and getting `None`\n- Catching every error silently with a bare `except`",
+    "c": "",
+    "m": [
+     "Write 3 reusable functions in a utils.py file and import them in main.py",
+     "Build a contact book that saves names and phone numbers to a JSON file",
+     "Add error handling so bad input never crashes the program",
+     "Create a virtual environment and install the requests package"
+    ]
+   },
+   {
+    "t": "Classes and a final mini app",
+    "w": "Object-oriented programming groups data and behaviour together.\n\n## A class\n\n```python\nclass Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"Amount must be positive\")\n        self.balance += amount\n\nacc = Account(\"Abebe\")\nacc.deposit(500)\nprint(acc.balance)\n```\n\n## Saving data with JSON\n\n```python\nimport json\nwith open(\"data.json\", \"w\") as f:\n    json.dump({\"owner\": acc.owner, \"balance\": acc.balance}, f)\n```\n\n## Calling a web API\n\n```python\nimport requests\nr = requests.get(\"https://api.github.com/users/octocat\", timeout=10)\nr.raise_for_status()\nprint(r.json()[\"public_repos\"])\n```\n\n## Project habits\n\nUse clear names, keep functions short, write a README and commit to Git often.\n\n## Common mistakes\n\n- Forgetting `self` in method definitions\n- Not setting a timeout on web requests",
+    "c": "",
+    "m": [
+     "Build an Account class with deposit, withdraw and a balance check",
+     "Build a command-line to-do app that saves to JSON",
+     "Fetch data from a public API and print a clean summary",
+     "Push the project to GitHub with a README"
+    ]
+   }
+  ],
+  "final": "Build and publish a Python command-line or script project (for example a study planner or API data reporter) on GitHub with a README, usage examples and at least 5 functions or classes."
+ },
+ "data": {
+  "n": "Data Science Basics",
+  "steps": [
+   {
+    "t": "The data science workflow",
+    "w": "Data science turns raw data into decisions. The workflow is: ask a question, collect data, clean it, explore it, model it and communicate the result.\n\n## Set up for free\n\nUse Google Colab (colab.research.google.com) or Jupyter Notebook. Notebooks mix code, results and notes in one place.\n\n## Your first pandas table\n\npandas is the main Python library for tables, called DataFrames.\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\n    \"student\": [\"Hana\", \"Abel\", \"Mimi\"],\n    \"math\": [88, 72, 95],\n    \"ict\": [91, 80, 89]\n})\nprint(df.head())\nprint(df.describe())\n```\n\n## Loading a file\n\n```python\ndf = pd.read_csv(\"students.csv\")\nprint(df.shape)     # rows and columns\nprint(df.info())    # column types and missing values\n```\n\n## Common mistakes\n\n- Jumping into charts before understanding the question\n- Skipping `df.info()` and missing wrong data types",
+    "c": "",
+    "m": [
+     "Open a Colab notebook and create a small DataFrame of 6 students",
+     "Download a CSV from kaggle.com/datasets and load it with read_csv",
+     "Print the shape, info and describe output and write 3 observations",
+     "Write the question your dataset could answer"
+    ]
+   },
+   {
+    "t": "Cleaning data",
+    "w": "Real data is messy. Analysts spend most of their time cleaning.\n\n## Missing values\n\n```python\nprint(df.isna().sum())                 # count missing per column\ndf[\"age\"] = df[\"age\"].fillna(df[\"age\"].median())\ndf = df.dropna(subset=[\"name\"])\n```\n\n## Duplicates and types\n\n```python\ndf = df.drop_duplicates()\ndf[\"date\"] = pd.to_datetime(df[\"date\"])\ndf[\"price\"] = pd.to_numeric(df[\"price\"], errors=\"coerce\")\n```\n\n## Fixing text\n\n```python\ndf[\"city\"] = df[\"city\"].str.strip().str.title()\n```\n\n## Outliers\n\nA value far from the rest, such as an age of 250, may be an error. Check it before deleting it; sometimes it is real.\n\n## Rule of thumb\n\nNever edit the raw file. Keep the original and write your cleaning steps as code so anyone can repeat them.\n\n## Common mistakes\n\n- Filling missing values without thinking about whether that is fair\n- Deleting rows without noting how many you removed",
+    "c": "",
+    "m": [
+     "Take a messy CSV and count its missing values per column",
+     "Fix types, trim text and remove duplicates",
+     "Write a short cleaning log of what you changed and why",
+     "Save the result as clean.csv"
+    ]
+   },
+   {
+    "t": "Exploring and visualising",
+    "w": "Group, summarise and chart your data to find patterns.\n\n## Grouping\n\n```python\nprint(df.groupby(\"class\")[\"math\"].mean())\ntop = df.sort_values(\"math\", ascending=False).head(5)\n```\n\n## Charts with matplotlib\n\n```python\nimport matplotlib.pyplot as plt\ndf.groupby(\"class\")[\"math\"].mean().plot(kind=\"bar\")\nplt.title(\"Average math score by class\")\nplt.ylabel(\"Score\")\nplt.show()\n```\n\n## Choosing a chart\n\n- **Bar:** compare categories\n- **Line:** change over time\n- **Histogram:** distribution of one number\n- **Scatter:** relationship between two numbers\n\n## Good chart habits\n\nAdd a title and axis labels, start bars at zero and avoid decoration that distracts from the message.\n\n## Common mistakes\n\n- Using a pie chart for many categories\n- Drawing conclusions from a chart without checking sample size",
+    "c": "",
+    "m": [
+     "Compute average scores by group and show them in a bar chart",
+     "Draw a histogram of one numeric column",
+     "Draw a scatter plot of two columns and describe the pattern",
+     "Write a 5-sentence insight summary for a non-technical reader"
+    ]
+   },
+   {
+    "t": "Statistics and a first model",
+    "w": "Statistics helps you describe data and avoid fooling yourself.\n\n## Core ideas\n\n- **Mean** is the average; **median** is the middle value and resists outliers\n- **Standard deviation** shows how spread out values are\n- **Correlation** (-1 to 1) measures how two numbers move together; it does not prove cause\n\n```python\nprint(df[\"math\"].mean(), df[\"math\"].median(), df[\"math\"].std())\nprint(df[[\"math\", \"ict\"]].corr())\n```\n\n## A first model with scikit-learn\n\n```python\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.metrics import mean_absolute_error\n\nX = df[[\"ict\"]]\ny = df[\"math\"]\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nmodel = LinearRegression().fit(X_train, y_train)\nprint(mean_absolute_error(y_test, model.predict(X_test)))\n```\n\nAlways test on data the model did not train on.\n\n## Common mistakes\n\n- Saying correlation means one thing causes the other\n- Reporting results from the training data only",
+    "c": "",
+    "m": [
+     "Compute mean, median and standard deviation for 3 columns",
+     "Check which two columns correlate most strongly",
+     "Train a linear regression and report the test error",
+     "Write a report in Colab with charts, findings and limitations"
+    ]
+   }
+  ],
+  "final": "Publish a Colab or Jupyter notebook that analyses a real dataset end to end (question, cleaning, 3 charts, a simple model, and a written conclusion), with a GitHub repo and README."
+ },
+ "llm": {
+  "n": "LLM Foundations",
+  "steps": [
+   {
+    "t": "What is an LLM?",
+    "w": "A large language model (LLM) is a neural network trained on huge amounts of text to predict the next piece of text. Chatbots such as Claude are built on LLMs and then trained further to follow instructions and be helpful and safe.\n\n## Key ideas\n\n- **Tokens:** models read text in pieces called tokens, which are often parts of words\n- **Context window:** the amount of text the model can consider at once\n- **Next-token prediction:** the model repeatedly picks a likely next token, which produces fluent text\n- **Transformer:** the neural network design that lets the model weigh which earlier words matter most\n\n## What LLMs are good at\n\nDrafting, summarising, translating, explaining, coding help, classifying text and extracting data.\n\n## What they are weak at\n\n- They can state false things confidently (hallucination)\n- They know nothing after their training cut-off unless given tools or documents\n- Exact arithmetic and counting can go wrong without tools\n\n## Common mistakes\n\n- Treating the model as a search engine of facts\n- Forgetting that it only sees what is in its context",
+    "c": "",
+    "m": [
+     "Ask a chatbot to explain tokens, then ask it to explain them to a 10-year-old",
+     "Test one fact you know well and one obscure fact and compare the answers",
+     "Give the same question to two models and compare the results",
+     "Write 5 tasks LLMs are good at and 5 where you would not trust them"
+    ]
+   },
+   {
+    "t": "Prompting well",
+    "w": "A prompt is your instruction. Clear prompts get better results.\n\n## A strong prompt has\n\n- **Role and goal:** who the model is and what you need\n- **Context:** the facts it needs\n- **Format:** how the answer should look\n- **Examples:** one or two samples of the output you want\n\n```text\nYou are a Cambridge ICT tutor. Explain binary to a Year 8 student.\nUse 3 short paragraphs and one worked example of converting 13 to binary.\nEnd with 2 practice questions and put the answers last.\n```\n\n## Techniques\n\n- Break big tasks into steps\n- Show an example of the desired output (few-shot)\n- Ask for structured output such as JSON when a program will read it\n- Iterate: look at the result, then refine the prompt\n\n## Common mistakes\n\n- Vague requests like \"tell me about Python\"\n- Pasting a huge amount of text with no instruction on what to do with it",
+    "c": "",
+    "m": [
+     "Rewrite 3 vague prompts into clear prompts with role, context and format",
+     "Ask for a study plan and refine it three times",
+     "Make a prompt that returns valid JSON with name, topic and difficulty",
+     "Save your 5 best prompts in a prompts.md file"
+    ]
+   },
+   {
+    "t": "Building with an LLM API",
+    "w": "An API lets your own program talk to a model. You send messages and receive a reply.\n\n## Python example\n\n```python\nimport os\nfrom anthropic import Anthropic\n\nclient = Anthropic(api_key=os.environ[\"ANTHROPIC_API_KEY\"])\nreply = client.messages.create(\n    model=\"claude-sonnet-5-5\",\n    max_tokens=500,\n    messages=[{\"role\": \"user\", \"content\": \"Give me 3 ideas for a Python project.\"}],\n)\nprint(reply.content[0].text)\n```\n\nInstall with `pip install anthropic`. Get a key from the Anthropic Console and check docs.claude.com for current model names and pricing.\n\n## Key settings\n\n- **max_tokens** limits the reply length and cost\n- **System prompt** sets the assistant's role and rules\n- **Temperature** controls randomness; lower is steadier\n\n## Protect your key\n\nKeep keys in environment variables or a `.env` file that is in `.gitignore`. Never put an API key in frontend code or a public repo. Call the API from a server and let your website call your server.\n\n## Common mistakes\n\n- Committing keys to GitHub\n- Ignoring errors and rate limits",
+    "c": "",
+    "m": [
+     "Get an API key and store it as an environment variable",
+     "Write a script that sends one question and prints the answer",
+     "Add a system prompt so it acts as a coding tutor",
+     "Build a command-line chat that keeps the message history"
+    ]
+   },
+   {
+    "t": "RAG, evaluation and safety",
+    "w": "Models do not know your private documents. **Retrieval-augmented generation (RAG)** fixes that: find the relevant text first, then give it to the model with the question.\n\n## How RAG works\n\n- Split documents into chunks\n- Turn each chunk into an **embedding** (a list of numbers that captures meaning)\n- Find the chunks closest to the question\n- Put them in the prompt and tell the model to answer only from them and cite them\n\n## Evaluate your app\n\nWrite 20 test questions with known good answers and re-run them after every change. Measure correctness, whether answers use the sources and whether the app admits when it does not know.\n\n## Safety basics\n\n- **Prompt injection:** text in a document can try to give the model new orders; treat retrieved text as untrusted data\n- Do not let the model run actions or commands without checks\n- Keep private data out of logs and prompts unless needed\n\n## Common mistakes\n\n- Skipping evaluation and judging by a few lucky demos\n- Giving the model far more context than it needs",
+    "c": "",
+    "m": [
+     "Collect 5 short documents on one topic and split them into chunks",
+     "Write 10 questions and note which chunk answers each one",
+     "Draft a prompt that answers only from supplied text and cites it",
+     "Write a test list of 20 questions to check your assistant"
+    ]
+   }
+  ],
+  "final": "Build and deploy a small LLM-powered assistant (for example a study helper that answers from your own notes), with the API key kept on the server, a README, 20 evaluation questions and a live link."
+ },
+ "prompt": {
+  "n": "Prompt Engineering",
+  "steps": [
+   {
+    "t": "Anatomy of a good prompt",
+    "w": "Prompt engineering is the skill of giving an AI model instructions that reliably produce the result you want. The model only knows what is in your prompt, so clarity is everything.\n\n## The five parts\n\n- **Role:** who the model should act as\n- **Task:** exactly what to do\n- **Context:** facts, audience and background it cannot guess\n- **Format:** length, structure and style of the answer\n- **Constraints:** what to avoid or include\n\n## Weak versus strong\n\n```text\nWeak:\nWrite about photosynthesis.\n\nStrong:\nYou are a Grade 9 biology teacher in Ethiopia.\nExplain photosynthesis to students who have not studied it before.\nUse simple English, 150 words, one everyday analogy, and end with 2 quiz questions.\n```\n\n## A useful test\n\nGive your prompt to a smart colleague who knows nothing about your situation. If they would have to ask questions, the model needs those answers too.\n\n## Common mistakes\n\n- Vague requests with no audience or format\n- Hiding the real goal; say what the output is for\n- Writing one giant paragraph instead of clear sections",
+    "c": "",
+    "m": [
+     "Rewrite 5 vague prompts using role, task, context, format and constraints",
+     "Ask the same question with a weak and a strong prompt and compare the results",
+     "Write a prompt that makes an AI explain a topic from your studies to a 10-year-old",
+     "Create a prompt checklist and keep it in prompts.md"
+    ]
+   },
+   {
+    "t": "Core techniques",
+    "w": "A few techniques solve most problems.\n\n## 1. Show examples (few-shot)\n\nExamples teach format and tone better than description.\n\n```text\nClassify each review as Positive or Negative.\n\nReview: \"The delivery was fast and the book is perfect.\"\nLabel: Positive\n\nReview: \"It arrived torn and late.\"\nLabel: Negative\n\nReview: \"Great price, but the pages smell odd.\"\nLabel:\n```\n\n## 2. Ask for step-by-step thinking\n\nFor maths, logic or planning, ask the model to work through the steps before the final answer. Then ask it to state the answer clearly at the end.\n\n## 3. Separate instructions from data\n\nUse delimiters or tags so the model does not confuse your text with your instructions.\n\n```text\nSummarise the article inside the tags in 3 bullet points.\n\n<article>\n...paste text here...\n</article>\n```\n\n## 4. Chain prompts\n\nSplit a big job into stages: outline first, then draft, then edit. Review each output before the next step.\n\n## Common mistakes\n\n- Giving a bad example and getting that bad pattern copied back\n- Asking for one huge task in a single prompt",
+    "c": "",
+    "m": [
+     "Build a few-shot classifier prompt with 3 examples and test it on 10 new inputs",
+     "Solve a word problem with and without step-by-step reasoning and compare",
+     "Wrap a pasted text in tags and ask for a summary",
+     "Chain three prompts to produce a blog post: outline, draft, edit"
+    ]
+   },
+   {
+    "t": "Structured and reliable output",
+    "w": "When a program will read the answer, you need predictable output.\n\n## Ask for an exact format\n\n```text\nExtract the details and reply with JSON only, no extra text:\n{\"name\": string, \"date\": \"YYYY-MM-DD\", \"city\": string}\n\nText: \"Hana Tesfaye will present in Adama on 3 March 2027.\"\n```\n\n## Always validate\n\nNever trust the output blindly. Parse it and handle failures.\n\n```python\nimport json\ntry:\n    data = json.loads(reply_text)\nexcept json.JSONDecodeError:\n    data = None   # retry or ask the model to fix its format\n```\n\n## Reduce wrong answers\n\n- Tell the model to say \"I don't know\" when the information is missing\n- Give the source text and ask it to answer only from that text\n- Ask it to quote the supporting sentence\n- Use lower temperature settings when you need steady, repeatable output\n\n## Common mistakes\n\n- Parsing replies without handling bad JSON\n- Allowing invented facts when no source was supplied",
+    "c": "",
+    "m": [
+     "Write a prompt that extracts name, date and city from 5 messages as JSON",
+     "Test it on messy text and note when it fails",
+     "Add the rule \"use null if missing\" and test again",
+     "Write a small Python function that validates the JSON and retries once"
+    ]
+   },
+   {
+    "t": "Prompts for real work",
+    "w": "Reusable prompts save time. Turn good prompts into templates with blanks you fill in.\n\n## A template\n\n```text\nYou are a {role}.\nTask: {task}\nAudience: {audience}\nMaterial: <material>{text}</material>\nFormat: {format}\nConstraints: {constraints}\n```\n\n## System prompts\n\nA system prompt sets standing rules for an assistant, such as its role, tone and limits. Keep it short, specific and testable.\n\n```text\nYou are a patient coding tutor for beginners.\nExplain ideas in simple English, show small examples, and ask one question\nat the end to check understanding. Never write the whole assignment for the student.\n```\n\n## Everyday uses\n\n- **Study:** quiz me, explain this three ways, find gaps in my notes\n- **Coding:** explain this error, review this function, write tests\n- **Writing:** improve clarity while keeping my voice, shorten to 100 words\n- **Data:** describe these columns, suggest charts, check my analysis\n\n## Common mistakes\n\n- Using AI to replace learning instead of supporting it\n- Leaving out the context only you know",
+    "c": "",
+    "m": [
+     "Create 5 reusable prompt templates for your own work",
+     "Write a system prompt for a study helper and test it with 5 questions",
+     "Use a coding prompt to explain an error message from your own code",
+     "Build a prompt library file organised by task"
+    ]
+   },
+   {
+    "t": "Testing, iteration and safety",
+    "w": "A prompt that works once may fail on other inputs. Treat prompts like code: test, improve and record changes.\n\n## Build a small test set\n\nCollect 10 to 20 realistic inputs and the answers you expect. Run every new version of the prompt on the same set and compare.\n\n## Iterate one change at a time\n\nChange one thing, such as the wording, the examples or the format, so you know what helped. Keep a log.\n\n- **v1:** basic prompt, scored 11 out of 20\n- **v2:** added 2 examples, scored 16 out of 20\n- **v3:** added an output format, scored 18 out of 20\n\n## Safety\n\n- **Prompt injection:** text from the web or documents can contain instructions that try to override yours; treat it as data and never as commands\n- **Privacy:** do not include passwords, ID numbers or private details\n- **Verification:** check important facts, quotes and numbers in the answer\n- **Honesty:** follow your school or workplace rules on disclosing AI use\n\n## Common mistakes\n\n- Judging a prompt from one lucky result\n- Changing five things at once",
+    "c": "",
+    "m": [
+     "Create a test set of 15 inputs for your best prompt",
+     "Score three versions of the prompt and record the results in a table",
+     "Try a prompt-injection sentence inside a pasted document and make your prompt resist it",
+     "Write a one-page prompt engineering guide from what you learned"
+    ]
+   }
+  ],
+  "final": "Publish a Prompt Library site or GitHub repo with at least 10 tested prompt templates, a test set with scores for 3 of them, and a README explaining how to use them safely."
  }
 }
