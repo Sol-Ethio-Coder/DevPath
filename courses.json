@@ -1810,5 +1810,223 @@
   ],
   "final": "Publish an AI portfolio page with 3 projects, each showing the task, the AI workflow used, your test results and what you improved yourself.",
   "brief": "Client: a small team wants a safe AI workflow for their daily tasks.\n\n- Pick 3 tasks and design workflows\n- Test each with a 10-question set\n- Document risks and approvals\n- One-page guide for the team"
+ },
+ "bots": {
+  "n": "Python Bot Development",
+  "icon": "📨",
+  "g": [
+   "#229ED9",
+   "#0b3d5c"
+  ],
+  "lvl": "Intermediate",
+  "status": "New",
+  "steps": [
+   {
+    "t": "How bots work",
+    "w": "A bot is a program that talks to people through a platform such as Telegram. The platform gives your program an **API**: you receive messages and send replies. Learn basic Python first.\n\n## Create a Telegram bot\n\n- Open Telegram, search for **@BotFather** and send `/newbot`\n- Choose a name and username; BotFather gives you a **token**\n- Treat the token like a password: keep it in an environment variable, never in your code or on GitHub\n\n```python\nimport os, requests\nTOKEN = os.environ[\"BOT_TOKEN\"]\nAPI = f\"https://api.telegram.org/bot{TOKEN}\"\nprint(requests.get(API + \"/getMe\", timeout=10).json())\n```\n\n## Two ways to receive messages\n\n- **Polling:** your program keeps asking for new messages (simple, great for learning)\n- **Webhooks:** the platform calls your server when a message arrives\n\n## Common mistakes\n\n- Pasting the token into code that you publish",
+    "c": "",
+    "m": [
+     "Create a bot with BotFather",
+     "Store the token in an environment variable",
+     "Run the getMe code and read the result"
+    ],
+    "q": [
+     {
+      "q": "Where should a bot token be kept?",
+      "a": [
+       "In an environment variable",
+       "In the public repo",
+       "In a chat message"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Build a command bot",
+    "w": "Install the library with `pip install python-telegram-bot`. Commands start with a slash, such as `/start`.\n\n```python\nimport os\nfrom telegram import Update\nfrom telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes\n\nasync def start(update: Update, context: ContextTypes.DEFAULT_TYPE):\n    await update.message.reply_text(\"Hello! I am your study bot.\")\n\napp = ApplicationBuilder().token(os.environ[\"BOT_TOKEN\"]).build()\napp.add_handler(CommandHandler(\"start\", start))\napp.run_polling()\n```\n\nRun it with `python bot.py`, then message your bot in Telegram. Each command gets its own handler function. Functions that talk to the platform use `async` and `await`.\n\n## Common mistakes\n\n- Forgetting `await` before `reply_text`\n- Running two copies of the bot at once",
+    "c": "",
+    "m": [
+     "Make /start and /help commands",
+     "Add an /about command with your name",
+     "Run the bot and test every command"
+    ],
+    "q": [
+     {
+      "q": "Which call starts a polling bot?",
+      "a": [
+       "app.sleep()",
+       "app.run_polling()",
+       "app.close()"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Messages, buttons and memory",
+    "w": "Bots can answer normal text and show buttons.\n\n```python\nfrom telegram import InlineKeyboardButton, InlineKeyboardMarkup\nfrom telegram.ext import MessageHandler, CallbackQueryHandler, filters\n\nasync def menu(update, context):\n    kb = InlineKeyboardMarkup([[InlineKeyboardButton(\"Quiz\", callback_data=\"quiz\")]])\n    await update.message.reply_text(\"Choose:\", reply_markup=kb)\n\nasync def on_button(update, context):\n    q = update.callback_query\n    await q.answer()\n    await q.edit_message_text(\"You chose: \" + q.data)\n\nasync def echo(update, context):\n    context.user_data[\"last\"] = update.message.text\n    await update.message.reply_text(\"You said: \" + update.message.text)\n\napp.add_handler(CommandHandler(\"menu\", menu))\napp.add_handler(CallbackQueryHandler(on_button))\napp.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, echo))\n```\n\n`context.user_data` remembers things for each user. Store as little personal data as possible.\n\n## Common mistakes\n\n- Not calling `q.answer()`, which leaves the button spinning",
+    "c": "",
+    "m": [
+     "Add a /menu command with 2 buttons",
+     "Make the buttons change the message text",
+     "Remember the last message of each user"
+    ],
+    "q": [
+     {
+      "q": "What is callback_data used for?",
+      "a": [
+       "Styling the button",
+       "Sending a photo",
+       "Telling which button was pressed"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "Deploy and keep it running",
+    "w": "A bot only answers while your program is running. Host it on a service that supports background workers, such as Render or Railway, or on a small server.\n\n- List packages in `requirements.txt`\n- Put `BOT_TOKEN` in the host's environment variables\n- Add logging so you can see errors\n- Handle failures so one bad message does not crash the bot\n- Respect users: do not collect private data you do not need, and explain what the bot stores\n\n```python\nimport logging\nlogging.basicConfig(level=logging.INFO)\n```\n\n## Common mistakes\n\n- Running the bot only on your laptop and expecting it to stay online\n- Ignoring errors in logs",
+    "c": "",
+    "m": [
+     "Create requirements.txt with pip freeze",
+     "Deploy the bot as a background worker",
+     "Check the logs after sending 5 messages"
+    ],
+    "q": [
+     {
+      "q": "Why log errors in a deployed bot?",
+      "a": [
+       "To find problems when no one is watching",
+       "To slow it down",
+       "To hide the token"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Study helper bot",
+    "w": "## What you will build\n\nA study helper with /start, /quote and /quiz. First click **Try it Yourself** to run the bot logic in the page as a simulation, then connect the same logic to Telegram with the handlers from the lessons.\n\n```python\nimport random\nQUOTES = [\"Small steps every day.\", \"Debug with patience.\", \"Ship it, then improve it.\"]\ndef handle(text):\n    if text == \"/start\": return \"Hi! Try /quote or /quiz\"\n    if text == \"/quote\": return random.choice(QUOTES)\n    if text == \"/quiz\": return \"Which keyword makes a constant in JavaScript? (const)\"\n    return \"Unknown command. Try /start\"\nfor msg in [\"/start\", \"/quote\", \"/quiz\", \"hello\"]:\n    print(\"You:\", msg)\n    print(\"Bot:\", handle(msg))\n```\n\n## Build it step by step\n\n- Call `handle()` from each command handler\n- Add 5 more quotes and 5 quiz questions\n- Deploy it and share the bot link with friends",
+    "c": "",
+    "m": [
+     "Run the simulation and add 3 commands",
+     "Connect the logic to a real Telegram bot",
+     "Add a button menu",
+     "Deploy it and test with 2 friends"
+    ]
+   }
+  ],
+  "final": "Build and deploy a useful Telegram bot with at least 4 commands, buttons, saved settings and a README that explains setup and privacy.",
+  "brief": "Client: a school club wants a bot that answers common questions.\n\n- At least 4 commands and a button menu\n- Token kept in environment variables\n- Deployed and running 24/7\n- README with setup and privacy notes"
+ },
+ "devtools": {
+  "n": "Developer Tools",
+  "icon": "🛠️",
+  "g": [
+   "#495057",
+   "#212529"
+  ],
+  "lvl": "Beginner",
+  "status": "New",
+  "steps": [
+   {
+    "t": "Editor and terminal",
+    "w": "Your editor and terminal are your workshop. **VS Code** is free and popular.\n\n## Useful extensions\n\n- **Live Server** to preview web pages\n- **Prettier** to format code\n- **ESLint** to catch mistakes\n\n## Shortcuts that save time\n\n- `Ctrl+P` opens any file quickly\n- `Ctrl+Shift+P` opens the command palette\n- `Ctrl+D` selects the next match\n- `Ctrl+/` comments a line\n\n## Terminal basics\n\n```bash\npwd              # where am I?\nls               # list files (dir on Windows)\ncd my-project    # move into a folder\nmkdir notes      # make a folder\n```\n\n## Common mistakes\n\n- Working in the wrong folder; check with `pwd`",
+    "c": "",
+    "m": [
+     "Install VS Code, Live Server and Prettier",
+     "Open a project folder and create 3 files from the terminal",
+     "Learn 5 shortcuts and use them for a day"
+    ],
+    "q": [
+     {
+      "q": "Which shortcut opens the VS Code command palette?",
+      "a": [
+       "Ctrl+Shift+P",
+       "Ctrl+Z",
+       "Ctrl+S"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Browser DevTools",
+    "w": "Press **F12** to open DevTools in your browser.\n\n- **Elements:** inspect and edit HTML and CSS live\n- **Console:** see errors and run JavaScript\n- **Network:** see every request, its status and speed\n- **Application:** view localStorage and saved data\n- **Lighthouse:** score performance, accessibility and SEO\n- **Device toolbar:** test phone screen sizes\n\n```js\nconsole.log(\"Hello\");\nconsole.table([{ name: \"Hana\", score: 90 }, { name: \"Abel\", score: 75 }]);\n```\n\nUse the **Sources** tab to add a breakpoint and step through your code line by line.\n\n## Common mistakes\n\n- Ignoring red errors in the Console\n- Testing only on a big screen",
+    "c": "",
+    "m": [
+     "Inspect an element and change its colour live",
+     "Find a failed request in the Network tab",
+     "Run Lighthouse on your site and fix one issue"
+    ],
+    "q": [
+     {
+      "q": "Which DevTools tab shows network requests?",
+      "a": [
+       "Elements",
+       "Network",
+       "Sources"
+      ],
+      "c": 1
+     }
+    ]
+   },
+   {
+    "t": "Packages and project tools",
+    "w": "Package managers install code others wrote: **npm** for JavaScript and **pip** for Python.\n\n```bash\nnpm init -y\nnpm i express\nnpm i -D prettier\npip install requests\n```\n\n- `package.json` lists your dependencies and scripts\n- Never commit `node_modules`; list it in `.gitignore` with `.env`\n- Use a formatter such as Prettier so code looks consistent\n- Use **environment variables** for secrets\n\n```json\n{ \"scripts\": { \"start\": \"node server.js\", \"format\": \"prettier --write .\" } }\n```\n\n## Common mistakes\n\n- Committing secrets or huge folders to Git",
+    "c": "",
+    "m": [
+     "Create a project with npm init and install a package",
+     "Add a start script and run it",
+     "Create a .gitignore with node_modules and .env"
+    ],
+    "q": [
+     {
+      "q": "What belongs in .gitignore?",
+      "a": [
+       "index.html",
+       "README.md",
+       "node_modules and .env"
+      ],
+      "c": 2
+     }
+    ]
+   },
+   {
+    "t": "API and database tools",
+    "w": "Test APIs and see data without writing extra code.\n\n- **Thunder Client** (VS Code extension), **Postman** or `curl` send test requests to your API\n- **DB Browser for SQLite** lets you view and edit SQLite databases\n- **MongoDB Compass** lets you browse MongoDB data\n- **GitHub Desktop** gives a friendly view of Git changes\n\n```bash\ncurl http://localhost:5000/api/notes\n```\n\nSave your requests so you can run them again after each change.\n\n## Common mistakes\n\n- Testing only in the browser, so errors in POST and DELETE go unnoticed",
+    "c": "",
+    "m": [
+     "Install Thunder Client and call a public API",
+     "Save 3 requests in a collection",
+     "Open a database file in a viewer and read a table"
+    ],
+    "q": [
+     {
+      "q": "What can Thunder Client or Postman do?",
+      "a": [
+       "Send test requests to an API",
+       "Compile CSS",
+       "Host a website"
+      ],
+      "c": 0
+     }
+    ]
+   },
+   {
+    "t": "Mini-project: Set up your dev workspace",
+    "w": "## What you will build\n\nA ready-to-use workspace and a shortcut flashcard tool to practise. Click **Try it Yourself** to use the flashcards.\n\n```html\n<h3 id=\"q\"></h3>\n<button onclick=\"show()\">Show answer</button> <button onclick=\"next()\">Next</button>\n<p id=\"a\"></p>\n<script>\nconst cards=[[\"Open command palette\",\"Ctrl+Shift+P\"],[\"Quick open file\",\"Ctrl+P\"],[\"Select next match\",\"Ctrl+D\"],[\"Comment line\",\"Ctrl+/\"],[\"Open DevTools\",\"F12\"]];\nlet i=0;\nfunction next(){i=(i+1)%cards.length;q.textContent=cards[i][0];a.textContent=\"\"}\nfunction show(){a.textContent=cards[i][1]}\nq.textContent=cards[0][0];\n</script>\n```\n\n## Build it step by step\n\n- Install VS Code, Git, Node.js and Python\n- Create a `starter-template` folder with README, .gitignore and index.html\n- Push it to GitHub as a template repository",
+    "c": "",
+    "m": [
+     "Install your tools and check their versions",
+     "Add 5 more shortcuts to the flashcards",
+     "Create and push your starter template",
+     "Use the template for your next project"
+    ]
+   }
+  ],
+  "final": "Publish a developer starter kit: a template repository with a README, .gitignore, formatting setup and a checklist of tools and shortcuts, plus a screenshot of your workspace.",
+  "brief": "Client: a coding club wants a setup guide for new members.\n\n- Step-by-step tool installation\n- A starter template repository\n- Shortcut cheat sheet\n- Tested by one new learner"
  }
 }
