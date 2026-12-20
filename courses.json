@@ -14,6 +14,26 @@
      "Style it mobile first, then add one media query at 768px that changes the layout",
      "Check it at 360px, 768px and 1280px and fix any horizontal scrolling",
      "Run Lighthouse in Chrome DevTools and reach 90+ in Accessibility"
+    ],
+    "q": [
+     {
+      "q": "Which rule makes a width include padding and border?",
+      "a": [
+       "box-sizing: border-box",
+       "display: flex",
+       "position: relative"
+      ],
+      "c": 0
+     },
+     {
+      "q": "Which system did the lesson use for a responsive card grid?",
+      "a": [
+       "Floats",
+       "CSS Grid",
+       "Tables"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -29,6 +49,26 @@
      "Write a function that returns the highest and lowest scorer using destructuring",
      "Add a try/catch around JSON.parse and print a friendly error message",
      "Push the file to a new GitHub repo called `js-practice`"
+    ],
+    "q": [
+     {
+      "q": "Which operator compares values without converting types?",
+      "a": [
+       "==",
+       "=",
+       "==="
+      ],
+      "c": 2
+     },
+     {
+      "q": "Which array method keeps only items that match a condition?",
+      "a": [
+       "map",
+       "filter",
+       "reduce"
+      ],
+      "c": 1
+     }
     ]
    },
    {
@@ -45,6 +85,26 @@
      "Add All / Active / Done filter buttons",
      "Show a counter such as \"3 tasks left\"",
      "Deploy it to Vercel or Netlify and share the link"
+    ],
+    "q": [
+     {
+      "q": "Why use event delegation?",
+      "a": [
+       "One listener on the parent also handles items added later",
+       "It makes every page load faster",
+       "It stops forms from submitting"
+      ],
+      "c": 0
+     },
+     {
+      "q": "Which call stops a form from reloading the page?",
+      "a": [
+       "form.reset()",
+       "e.stopPropagation()",
+       "e.preventDefault()"
+      ],
+      "c": 2
+     }
     ]
    },
    {
@@ -60,6 +120,26 @@
      "Save tasks to localStorage using `useEffect`",
      "Add a filter bar and a remaining-tasks counter component",
      "Push to GitHub and deploy to Vercel"
+    ],
+    "q": [
+     {
+      "q": "How should you add an item to a state array in React?",
+      "a": [
+       "tasks.push(newTask)",
+       "setTasks([...tasks, newTask])",
+       "tasks = newTask"
+      ],
+      "c": 1
+     },
+     {
+      "q": "What does every item in a rendered list need?",
+      "a": [
+       "A unique, stable key",
+       "A class name",
+       "An id attribute in HTML"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -75,6 +155,26 @@
      "Make it responsive and accessible: labels on inputs, alt text on the avatar",
      "Write a README with a description, screenshot and setup steps",
      "Push to GitHub and deploy on Vercel, then copy the live URL for your final project"
+    ],
+    "q": [
+     {
+      "q": "fetch does not throw on a 404, so you should check:",
+      "a": [
+       "res.url",
+       "res.body",
+       "res.ok"
+      ],
+      "c": 2
+     },
+     {
+      "q": "Where must secret API keys never be placed?",
+      "a": [
+       "In frontend code",
+       "In server environment variables",
+       "In a .env file ignored by Git"
+      ],
+      "c": 0
+     }
     ]
    },
    {
@@ -89,7 +189,9 @@
     ]
    }
   ],
-  "final": "Build and deploy a polished multi-page React portfolio or dashboard that uses a public API, loading and error states, responsive layout, accessible forms and a README with screenshots."
+  "final": "Build and deploy a polished multi-page React portfolio or dashboard that uses a public API, loading and error states, responsive layout, accessible forms and a README with screenshots.",
+  "lvl": "Beginner",
+  "status": "Complete"
  },
  "backend": {
   "n": "Backend",
@@ -156,7 +258,9 @@
     ]
    }
   ],
-  "final": "A documented, authenticated REST API with a database, validation, and a live deployed URL."
+  "final": "A documented, authenticated REST API with a database, validation, and a live deployed URL.",
+  "lvl": "Intermediate",
+  "status": "Expanding"
  },
  "fullstack": {
   "n": "Full stack",
@@ -223,7 +327,9 @@
     ]
    }
   ],
-  "final": "A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots."
+  "final": "A complete app you planned yourself: frontend, API and database, deployed, with a README and screenshots.",
+  "lvl": "Intermediate",
+  "status": "Expanding"
  },
  "mern": {
   "n": "MERN",
@@ -290,7 +396,9 @@
     ]
    }
   ],
-  "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README."
+  "final": "A deployed MERN app with authentication, full CRUD, protected routes and a clear README.",
+  "lvl": "Advanced",
+  "status": "Expanding"
  },
  "ai": {
   "n": "AI Essentials",
@@ -351,7 +459,9 @@
     ]
    }
   ],
-  "final": "Write and publish a 1-page article or README explaining one real AI application: how it learns, its risks and your own tested example, with a GitHub repo and a live page."
+  "final": "Write and publish a 1-page article or README explaining one real AI application: how it learns, its risks and your own tested example, with a GitHub repo and a live page.",
+  "lvl": "Beginner",
+  "status": "Expanding"
  },
  "python": {
   "n": "Python",
@@ -412,7 +522,9 @@
     ]
    }
   ],
-  "final": "Build and publish a Python command-line or script project (for example a study planner or API data reporter) on GitHub with a README, usage examples and at least 5 functions or classes."
+  "final": "Build and publish a Python command-line or script project (for example a study planner or API data reporter) on GitHub with a README, usage examples and at least 5 functions or classes.",
+  "lvl": "Beginner",
+  "status": "Expanding"
  },
  "data": {
   "n": "Data Science Basics",
@@ -473,7 +585,9 @@
     ]
    }
   ],
-  "final": "Publish a Colab or Jupyter notebook that analyses a real dataset end to end (question, cleaning, 3 charts, a simple model, and a written conclusion), with a GitHub repo and README."
+  "final": "Publish a Colab or Jupyter notebook that analyses a real dataset end to end (question, cleaning, 3 charts, a simple model, and a written conclusion), with a GitHub repo and README.",
+  "lvl": "Intermediate",
+  "status": "Expanding"
  },
  "llm": {
   "n": "LLM Foundations",
@@ -534,7 +648,9 @@
     ]
    }
   ],
-  "final": "Build and deploy a small LLM-powered assistant (for example a study helper that answers from your own notes), with the API key kept on the server, a README, 20 evaluation questions and a live link."
+  "final": "Build and deploy a small LLM-powered assistant (for example a study helper that answers from your own notes), with the API key kept on the server, a README, 20 evaluation questions and a live link.",
+  "lvl": "Intermediate",
+  "status": "Expanding"
  },
  "prompt": {
   "n": "Prompt Engineering",
@@ -606,6 +722,8 @@
     ]
    }
   ],
-  "final": "Publish a Prompt Library site or GitHub repo with at least 10 tested prompt templates, a test set with scores for 3 of them, and a README explaining how to use them safely."
+  "final": "Publish a Prompt Library site or GitHub repo with at least 10 tested prompt templates, a test set with scores for 3 of them, and a README explaining how to use them safely.",
+  "lvl": "Beginner",
+  "status": "Expanding"
  }
 }
